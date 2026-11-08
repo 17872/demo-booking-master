@@ -65,11 +65,18 @@ return [
             'replace_placeholders' => true,
         ],
 
+        // 'bookings' => [
+        //     'driver' => 'single',
+        //     'path' => storage_path('logs/bookings.log'),
+        //     'level' => env('LOG_LEVEL', 'debug'),
+        //     'replace_placeholders' => true,
+        // ],
+
         'bookings' => [
             'driver' => 'single',
             'path' => storage_path('logs/bookings.log'),
-            'level' => env('LOG_LEVEL', 'debug'),
-            'replace_placeholders' => true,
+            'level' => 'info',
+            'permission' => 0644,
         ],
 
         'daily' => [

@@ -4,48 +4,50 @@ declare(strict_types=1);
 
 namespace App\Domain\Booking;
 
-use DateTimeImmutable;
+use App\Domain\Booking\Exceptions\NotBookingAuthorException;
 use Ramsey\Uuid\UuidInterface;
 
 final class Booking
 {
-    public function __construct(
-        private UuidInterface $id,
-        private string $title,
-        private UuidInterface $roomId,
-        private UuidInterface $userId,
-        private DateTimeImmutable $startsAt,
-        private DateTimeImmutable $endsAt,
-    ) {
+    private function __construct(
+        public readonly UuidInterface $id,
+        public readonly string $roomId,
+        public readonly string $authorId,
+        public readonly BookingSlot $slot,
+    ) {}
+
+    public static function create(
+        UuidInterface $id,
+        string $roomId,
+        string $authorId,
+        BookingSlot $slot,
+    ): self {
+        return new self(
+            id: $id,
+            roomId: $roomId,
+            authorId: $authorId,
+            slot: $slot,
+        );
     }
 
-    public function getId(): UuidInterface
-    {
-        return $this->id;
+    public static function restore(
+        UuidInterface $id,
+        string $roomId,
+        string $authorId,
+        BookingSlot $slot,
+    ): self {
+        return new self(
+            id: $id,
+            roomId: $roomId,
+            authorId: $authorId,
+            slot: $slot,
+        );
     }
 
-    public function getTitle(): string
+    public function ensureCanBeCancelledBy(string $userId): void
     {
-        return $this->title;
-    }
-
-    public function getRoomId(): UuidInterface
-    {
-        return $this->roomId;
-    }
-
-    public function getUserId(): UuidInterface
-    {
-        return $this->userId;
-    }
-
-    public function getStartsAt(): DateTimeImmutable
-    {
-        return $this->startsAt;
-    }
-
-    public function getEndsAt(): DateTimeImmutable
-    {
-        return $this->endsAt;
+        if ($this->authorId !== $userId) {
+            throw new NotBookingAuthorException('Only the author can cancel this booking.');
+        }
     }
 }
