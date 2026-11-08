@@ -5,15 +5,18 @@ declare(strict_types=1);
 namespace App\Infrastructure\Booking\Persistence;
 
 use App\Domain\Booking\Booking;
+use App\Domain\Booking\BookingQueryRepository;
+use App\Domain\Booking\BookingReadModel;
 use App\Domain\Booking\BookingRepository;
 use App\Domain\Booking\BookingSlot;
 use App\Domain\Booking\Exceptions\BookingNotFoundException;
 use App\Domain\Booking\Exceptions\RoomAlreadyBookedException;
 use App\Domain\Booking\Exceptions\RoomNotFoundException;
 use App\Domain\Booking\Exceptions\UserNotFoundException;
+use App\Domain\Booking\RoomBookingsForTodayReadModel;
 use DateTimeImmutable;
 use DateTimeZone;
-use Illuminate\Database\DatabaseManager;
+use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\QueryException;
 use Ramsey\Uuid\Uuid;
 use Ramsey\Uuid\UuidInterface;
@@ -21,10 +24,10 @@ use Ramsey\Uuid\UuidInterface;
 use function sprintf;
 use function str_contains;
 
-final readonly class EloquentBookingRepository implements BookingRepository
+final readonly class EloquentBookingRepository implements BookingRepository, BookingQueryRepository
 {
     public function __construct(
-        private DatabaseManager $db,
+        private ConnectionInterface $db,
     ) {}
 
     public function saveExclusively(Booking $booking): void
@@ -106,6 +109,73 @@ final readonly class EloquentBookingRepository implements BookingRepository
         });
     }
 
+    /**
+     * @return list<BookingReadModel>
+     */
+    public function getByAuthor(string $authorId, int $limit, int $offset): array
+    {
+        $records = $this->db->table('bookings')
+            ->where('author_id', $authorId)
+            ->orderByDesc('starts_at')
+            ->limit($limit)
+            ->offset($offset)
+            ->get();
+
+        $bookings = [];
+
+        foreach ($records as $record) {
+            $bookings[] = $this->toBookingReadModel($record);
+        }
+
+        return $bookings;
+    }
+
+    public function countByAuthor(string $authorId): int
+    {
+        return $this->db->table('bookings')
+            ->where('author_id', $authorId)
+            ->count();
+    }
+
+    /**
+     * @return list<RoomBookingsForTodayReadModel>
+     */
+    public function getByRoomAndLocalDate(
+        string $roomId,
+        DateTimeImmutable $localDateStart,
+        DateTimeImmutable $localDateEnd,
+    ): array {
+        $utcStart = $localDateStart->setTimezone(new DateTimeZone('UTC'));
+        $utcEnd = $localDateEnd->setTimezone(new DateTimeZone('UTC'));
+
+        $records = $this->db->table('bookings')
+            ->where('room_id', $roomId)
+            ->where('starts_at', '<=', $utcEnd)
+            ->where('ends_at', '>', $utcStart)
+            ->orderBy('starts_at', 'asc')
+            ->get();
+
+        $bookings = [];
+
+        foreach ($records as $record) {
+            $slot = BookingSlot::fromUtc(
+                startUtc: new DateTimeImmutable($record->starts_at, new DateTimeZone('UTC')),
+                endUtc: new DateTimeImmutable($record->ends_at, new DateTimeZone('UTC')),
+            );
+
+            $bookings[] = new RoomBookingsForTodayReadModel(
+                id: Uuid::fromString($record->id),
+                roomId: $record->room_id,
+                authorId: $record->author_id,
+                startsAtUtc: $slot->startUtc(),
+                endsAtUtc: $slot->endUtc(),
+                durationMinutes: $slot->durationInMinutes(),
+            );
+        }
+
+        return $bookings;
+    }
+
     private function lockRoom(string $roomId): void
     {
         $room = $this->db->table('rooms')
@@ -137,5 +207,21 @@ final readonly class EloquentBookingRepository implements BookingRepository
     private function isForeignKeyViolation(QueryException $exception): bool
     {
         return $exception->getCode() === '23503';
+    }
+
+    private function toBookingReadModel(object $record): BookingReadModel
+    {
+        $slot = BookingSlot::fromUtc(
+            startUtc: new DateTimeImmutable($record->starts_at, new DateTimeZone('UTC')),
+            endUtc: new DateTimeImmutable($record->ends_at, new DateTimeZone('UTC')),
+        );
+
+        return new BookingReadModel(
+            id: Uuid::fromString($record->id),
+            roomId: $record->room_id,
+            startsAtUtc: $slot->startUtc(),
+            endsAtUtc: $slot->endUtc(),
+            durationMinutes: $slot->durationInMinutes(),
+        );
     }
 }
