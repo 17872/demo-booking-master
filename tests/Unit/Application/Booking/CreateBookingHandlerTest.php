@@ -18,31 +18,28 @@ use App\Domain\Booking\RoomProvider;
 use App\Domain\Booking\RoomReadModel;
 use App\Domain\Booking\UserProvider;
 use App\Domain\Booking\UserReadModel;
-use Mockery;
-use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 final class CreateBookingHandlerTest extends TestCase
 {
-    use MockeryPHPUnitIntegration;
-
-    private RoomProvider $rooms;
-    private UserProvider $users;
-    private BookingCreationPolicy $policy;
-    private BookingRepository $bookings;
-    private BookingLogger $logger;
+    private MockObject&RoomProvider $rooms;
+    private MockObject&UserProvider $users;
+    private MockObject&BookingCreationPolicy $policy;
+    private MockObject&BookingRepository $bookings;
+    private MockObject&BookingLogger $logger;
     private CreateBookingHandler $handler;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->rooms = Mockery::mock(RoomProvider::class);
-        $this->users = Mockery::mock(UserProvider::class);
-        $this->policy = Mockery::mock(BookingCreationPolicy::class);
-        $this->bookings = Mockery::mock(BookingRepository::class);
-        $this->logger = Mockery::mock(BookingLogger::class);
+        $this->rooms = $this->createMock(RoomProvider::class);
+        $this->users = $this->createMock(UserProvider::class);
+        $this->policy = $this->createMock(BookingCreationPolicy::class);
+        $this->bookings = $this->createMock(BookingRepository::class);
+        $this->logger = $this->createMock(BookingLogger::class);
 
         $this->handler = new CreateBookingHandler(
             rooms: $this->rooms,
@@ -64,40 +61,39 @@ final class CreateBookingHandlerTest extends TestCase
         );
 
         $this->rooms
-            ->shouldReceive('getById')
+            ->expects($this->once())
+            ->method('getById')
             ->with('room-1')
-            ->once()
-            ->andReturn(new RoomReadModel(
+            ->willReturn(new RoomReadModel(
                 id: 'room-1',
                 officeId: 'office-1',
                 timezone: 'Europe/Moscow',
             ));
 
         $this->users
-            ->shouldReceive('getById')
+            ->expects($this->once())
+            ->method('getById')
             ->with('user-1')
-            ->once()
-            ->andReturn(new UserReadModel(id: 'user-1'));
+            ->willReturn(new UserReadModel(id: 'user-1'));
 
         $this->policy
-            ->shouldReceive('ensureCanCreate')
-            ->once()
-            ->andReturnNull();
+            ->expects($this->once())
+            ->method('ensureCanCreate')
+            ->willReturn(null);
 
         $this->bookings
-            ->shouldReceive('saveExclusively')
-            ->with(Mockery::type(Booking::class))
-            ->once()
-            ->andReturnNull();
+            ->expects($this->once())
+            ->method('saveExclusively')
+            ->with($this->isInstanceOf(Booking::class))
+            ->willReturn(null);
 
         $this->logger
-            ->shouldReceive('logCreated')
-            ->once()
-            ->andReturnNull();
+            ->expects($this->once())
+            ->method('logCreated')
+            ->willReturn(null);
 
         $this->handler->handle($command);
 
-        // Если дошли до сюда — тест пройден
         self::assertTrue(true);
     }
 
@@ -112,12 +108,14 @@ final class CreateBookingHandlerTest extends TestCase
         );
 
         $this->rooms
-            ->shouldReceive('getById')
-            ->andThrow(new RoomNotFoundException('Room not found'));
+            ->expects($this->once())
+            ->method('getById')
+            ->willThrowException(new RoomNotFoundException('Room not found'));
 
-        $this->users->shouldNotReceive('getById');
-        $this->bookings->shouldNotReceive('saveExclusively');
-        $this->logger->shouldNotReceive('logCreated');
+        $this->users->expects($this->never())->method('getById');
+        $this->policy->expects($this->never())->method('ensureCanCreate');
+        $this->bookings->expects($this->never())->method('saveExclusively');
+        $this->logger->expects($this->never())->method('logCreated');
 
         $this->expectException(RoomNotFoundException::class);
 
@@ -135,14 +133,18 @@ final class CreateBookingHandlerTest extends TestCase
         );
 
         $this->rooms
-            ->shouldReceive('getById')
-            ->andReturn(new RoomReadModel(id: 'room-1', officeId: 'office-1', timezone: 'Europe/Moscow'));
+            ->expects($this->once())
+            ->method('getById')
+            ->willReturn(new RoomReadModel(id: 'room-1', officeId: 'office-1', timezone: 'Europe/Moscow'));
 
         $this->users
-            ->shouldReceive('getById')
-            ->andThrow(new UserNotFoundException('User not found'));
+            ->expects($this->once())
+            ->method('getById')
+            ->willThrowException(new UserNotFoundException('User not found'));
 
-        $this->bookings->shouldNotReceive('saveExclusively');
+        $this->policy->expects($this->never())->method('ensureCanCreate');
+        $this->bookings->expects($this->never())->method('saveExclusively');
+        $this->logger->expects($this->never())->method('logCreated');
 
         $this->expectException(UserNotFoundException::class);
 
@@ -160,18 +162,22 @@ final class CreateBookingHandlerTest extends TestCase
         );
 
         $this->rooms
-            ->shouldReceive('getById')
-            ->andReturn(new RoomReadModel(id: 'room-1', officeId: 'office-1', timezone: 'Europe/Moscow'));
+            ->expects($this->once())
+            ->method('getById')
+            ->willReturn(new RoomReadModel(id: 'room-1', officeId: 'office-1', timezone: 'Europe/Moscow'));
 
         $this->users
-            ->shouldReceive('getById')
-            ->andReturn(new UserReadModel(id: 'user-1'));
+            ->expects($this->once())
+            ->method('getById')
+            ->willReturn(new UserReadModel(id: 'user-1'));
 
         $this->policy
-            ->shouldReceive('ensureCanCreate')
-            ->andThrow(new OfficeIsClosedException('Office is closed'));
+            ->expects($this->once())
+            ->method('ensureCanCreate')
+            ->willThrowException(new OfficeIsClosedException('Office is closed'));
 
-        $this->bookings->shouldNotReceive('saveExclusively');
+        $this->bookings->expects($this->never())->method('saveExclusively');
+        $this->logger->expects($this->never())->method('logCreated');
 
         $this->expectException(OfficeIsClosedException::class);
 
@@ -189,22 +195,26 @@ final class CreateBookingHandlerTest extends TestCase
         );
 
         $this->rooms
-            ->shouldReceive('getById')
-            ->andReturn(new RoomReadModel(id: 'room-1', officeId: 'office-1', timezone: 'Europe/Moscow'));
+            ->expects($this->once())
+            ->method('getById')
+            ->willReturn(new RoomReadModel(id: 'room-1', officeId: 'office-1', timezone: 'Europe/Moscow'));
 
         $this->users
-            ->shouldReceive('getById')
-            ->andReturn(new UserReadModel(id: 'user-1'));
+            ->expects($this->once())
+            ->method('getById')
+            ->willReturn(new UserReadModel(id: 'user-1'));
 
         $this->policy
-            ->shouldReceive('ensureCanCreate')
-            ->andReturnNull();
+            ->expects($this->once())
+            ->method('ensureCanCreate')
+            ->willReturn(null);
 
         $this->bookings
-            ->shouldReceive('saveExclusively')
-            ->andThrow(new RoomAlreadyBookedException('Room is busy'));
+            ->expects($this->once())
+            ->method('saveExclusively')
+            ->willThrowException(new RoomAlreadyBookedException('Room is busy'));
 
-        $this->logger->shouldNotReceive('logCreated');
+        $this->logger->expects($this->never())->method('logCreated');
 
         $this->expectException(RoomAlreadyBookedException::class);
 
@@ -222,24 +232,26 @@ final class CreateBookingHandlerTest extends TestCase
         );
 
         $this->rooms
-            ->shouldReceive('getById')
-            ->andReturn(new RoomReadModel(id: 'room-1', officeId: 'office-1', timezone: 'Europe/Moscow'));
+            ->expects($this->once())
+            ->method('getById')
+            ->willReturn(new RoomReadModel(id: 'room-1', officeId: 'office-1', timezone: 'Europe/Moscow'));
 
         $this->users
-            ->shouldReceive('getById')
-            ->andReturn(new UserReadModel(id: 'user-1'));
+            ->expects($this->once())
+            ->method('getById')
+            ->willReturn(new UserReadModel(id: 'user-1'));
 
         $this->policy
-            ->shouldReceive('ensureCanCreate')
-            ->andReturnNull();
+            ->expects($this->once())
+            ->method('ensureCanCreate')
+            ->willReturn(null);
 
-        // Сохранение падает
         $this->bookings
-            ->shouldReceive('saveExclusively')
-            ->andThrow(new RoomAlreadyBookedException('Room is busy'));
+            ->expects($this->once())
+            ->method('saveExclusively')
+            ->willThrowException(new RoomAlreadyBookedException('Room is busy'));
 
-        // Лог не должен вызываться
-        $this->logger->shouldNotReceive('logCreated');
+        $this->logger->expects($this->never())->method('logCreated');
 
         try {
             $this->handler->handle($command);

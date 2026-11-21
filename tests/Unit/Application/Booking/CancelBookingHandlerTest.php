@@ -14,26 +14,24 @@ use App\Domain\Booking\Exceptions\BookingNotFoundException;
 use App\Domain\Booking\Exceptions\NotBookingAuthorException;
 use DateTimeImmutable;
 use DateTimeZone;
-use Mockery;
-use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Ramsey\Uuid\Uuid;
+use RuntimeException;
 
 final class CancelBookingHandlerTest extends TestCase
 {
-    use MockeryPHPUnitIntegration;
-
-    private BookingRepository $bookings;
-    private BookingLogger $logger;
+    private MockObject&BookingRepository $bookings;
+    private MockObject&BookingLogger $logger;
     private CancelBookingHandler $handler;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->bookings = Mockery::mock(BookingRepository::class);
-        $this->logger = Mockery::mock(BookingLogger::class);
+        $this->bookings = $this->createMock(BookingRepository::class);
+        $this->logger = $this->createMock(BookingLogger::class);
 
         $this->handler = new CancelBookingHandler(
             bookings: $this->bookings,
@@ -58,21 +56,21 @@ final class CancelBookingHandlerTest extends TestCase
         );
 
         $this->bookings
-            ->shouldReceive('getById')
-            ->with(Mockery::on(static fn (Uuid $id): bool => $id->toString() === $bookingId->toString()))
-            ->once()
-            ->andReturn($booking);
+            ->expects($this->once())
+            ->method('getById')
+            ->with($this->callback(static fn ($id) => $id->toString() === $bookingId->toString()))
+            ->willReturn($booking);
 
         $this->bookings
-            ->shouldReceive('deleteExclusively')
+            ->expects($this->once())
+            ->method('deleteExclusively')
             ->with($booking)
-            ->once()
-            ->andReturnNull();
+            ->willReturn(null);
 
         $this->logger
-            ->shouldReceive('logCancelled')
-            ->once()
-            ->andReturnNull();
+            ->expects($this->once())
+            ->method('logCancelled')
+            ->willReturn(null);
 
         $this->handler->handle($command);
 
@@ -88,11 +86,12 @@ final class CancelBookingHandlerTest extends TestCase
         );
 
         $this->bookings
-            ->shouldReceive('getById')
-            ->andThrow(new BookingNotFoundException('Not found'));
+            ->expects($this->once())
+            ->method('getById')
+            ->willThrowException(new BookingNotFoundException('Not found'));
 
-        $this->bookings->shouldNotReceive('deleteExclusively');
-        $this->logger->shouldNotReceive('logCancelled');
+        $this->bookings->expects($this->never())->method('deleteExclusively');
+        $this->logger->expects($this->never())->method('logCancelled');
 
         $this->expectException(BookingNotFoundException::class);
 
@@ -116,11 +115,12 @@ final class CancelBookingHandlerTest extends TestCase
         );
 
         $this->bookings
-            ->shouldReceive('getById')
-            ->andReturn($booking);
+            ->expects($this->once())
+            ->method('getById')
+            ->willReturn($booking);
 
-        $this->bookings->shouldNotReceive('deleteExclusively');
-        $this->logger->shouldNotReceive('logCancelled');
+        $this->bookings->expects($this->never())->method('deleteExclusively');
+        $this->logger->expects($this->never())->method('logCancelled');
 
         $this->expectException(NotBookingAuthorException::class);
 
@@ -144,16 +144,18 @@ final class CancelBookingHandlerTest extends TestCase
         );
 
         $this->bookings
-            ->shouldReceive('getById')
-            ->andReturn($booking);
+            ->expects($this->once())
+            ->method('getById')
+            ->willReturn($booking);
 
         $this->bookings
-            ->shouldReceive('deleteExclusively')
-            ->andThrow(new \RuntimeException('DB error'));
+            ->expects($this->once())
+            ->method('deleteExclusively')
+            ->willThrowException(new RuntimeException('DB error'));
 
-        $this->logger->shouldNotReceive('logCancelled');
+        $this->logger->expects($this->never())->method('logCancelled');
 
-        $this->expectException(\RuntimeException::class);
+        $this->expectException(RuntimeException::class);
 
         $this->handler->handle($command);
     }

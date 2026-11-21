@@ -9,24 +9,21 @@ use App\Domain\Booking\BookingQueryRepository;
 use App\Domain\Booking\BookingReadModel;
 use DateTimeImmutable;
 use DateTimeZone;
-use Mockery;
-use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Ramsey\Uuid\Uuid;
 
 final class GetMyBookingsHandlerTest extends TestCase
 {
-    use MockeryPHPUnitIntegration;
-
-    private BookingQueryRepository $queryRepository;
+    private MockObject&BookingQueryRepository $queryRepository;
     private GetMyBookingsHandler $handler;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->queryRepository = Mockery::mock(BookingQueryRepository::class);
+        $this->queryRepository = $this->createMock(BookingQueryRepository::class);
         $this->handler = new GetMyBookingsHandler(
             queryRepository: $this->queryRepository,
         );
@@ -46,16 +43,16 @@ final class GetMyBookingsHandlerTest extends TestCase
         ];
 
         $this->queryRepository
-            ->shouldReceive('getByAuthor')
+            ->expects($this->once())
+            ->method('getByAuthor')
             ->with('user-1', 20, 0)
-            ->once()
-            ->andReturn($bookings);
+            ->willReturn($bookings);
 
         $this->queryRepository
-            ->shouldReceive('countByAuthor')
+            ->expects($this->once())
+            ->method('countByAuthor')
             ->with('user-1')
-            ->once()
-            ->andReturn(1);
+            ->willReturn(1);
 
         $result = $this->handler->handle(authorId: 'user-1', page: 1, perPage: 20);
 
@@ -69,16 +66,16 @@ final class GetMyBookingsHandlerTest extends TestCase
     public function limitsPerPageToMaximum(): void
     {
         $this->queryRepository
-            ->shouldReceive('getByAuthor')
+            ->expects($this->once())
+            ->method('getByAuthor')
             ->with('user-1', 100, 0) // должно быть ограничено до 100
-            ->once()
-            ->andReturn([]);
+            ->willReturn([]);
 
         $this->queryRepository
-            ->shouldReceive('countByAuthor')
+            ->expects($this->once())
+            ->method('countByAuthor')
             ->with('user-1')
-            ->once()
-            ->andReturn(0);
+            ->willReturn(0);
 
         $result = $this->handler->handle(authorId: 'user-1', page: 1, perPage: 500);
 
@@ -89,16 +86,16 @@ final class GetMyBookingsHandlerTest extends TestCase
     public function calculatesOffsetCorrectlyForPage2(): void
     {
         $this->queryRepository
-            ->shouldReceive('getByAuthor')
+            ->expects($this->once())
+            ->method('getByAuthor')
             ->with('user-1', 20, 20) // page=2, perPage=20 → offset=20
-            ->once()
-            ->andReturn([]);
+            ->willReturn([]);
 
         $this->queryRepository
-            ->shouldReceive('countByAuthor')
+            ->expects($this->once())
+            ->method('countByAuthor')
             ->with('user-1')
-            ->once()
-            ->andReturn(25);
+            ->willReturn(25);
 
         $result = $this->handler->handle(authorId: 'user-1', page: 2, perPage: 20);
 
@@ -110,12 +107,14 @@ final class GetMyBookingsHandlerTest extends TestCase
     public function returnsEmptyListWhenNoBookings(): void
     {
         $this->queryRepository
-            ->shouldReceive('getByAuthor')
-            ->andReturn([]);
+            ->expects($this->once())
+            ->method('getByAuthor')
+            ->willReturn([]);
 
         $this->queryRepository
-            ->shouldReceive('countByAuthor')
-            ->andReturn(0);
+            ->expects($this->once())
+            ->method('countByAuthor')
+            ->willReturn(0);
 
         $result = $this->handler->handle(authorId: 'user-1');
 
