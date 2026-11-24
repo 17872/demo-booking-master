@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Models\Office;
+use App\Infrastructure\Office\Persistence\Eloquent\Office;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class OfficeFactory extends Factory
 {
+    protected $model = Office::class;
+
     public function definition(): array
     {
         return [

@@ -19,7 +19,7 @@ use App\Domain\Booking\RoomProvider;
 use App\Domain\Booking\RoomReadModel;
 use App\Domain\Booking\UserProvider;
 use App\Domain\Booking\UserReadModel;
-use App\Models\User;
+use App\Infrastructure\User\Persistence\Eloquent\User;
 use DateTimeImmutable;
 use DateTimeZone;
 use Illuminate\Foundation\Testing\RefreshDatabase;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Infrastructure\Booking\Persistence;
+namespace App\Infrastructure\Booking\Persistence\Eloquent;
 
 use App\Domain\Booking\BookingQueryRepository;
 use App\Domain\Booking\BookingReadModel;

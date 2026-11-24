@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
-use App\Models\Booking;
-use App\Models\Room;
-use App\Models\User;
+use App\Infrastructure\Booking\Persistence\Eloquent\Booking;
+use App\Infrastructure\Room\Persistence\Eloquent\Room;
+use App\Infrastructure\User\Persistence\Eloquent\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -12,6 +12,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class BookingFactory extends Factory
 {
+    protected $model = Booking::class;
+
     public function definition(): array
     {
         $startsAt = now()->addDay()->setTime(10, 0);

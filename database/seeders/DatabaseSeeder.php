@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\Office;
-use App\Models\User;
+use App\Infrastructure\Office\Persistence\Eloquent\Office;
+use App\Infrastructure\User\Persistence\Eloquent\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 

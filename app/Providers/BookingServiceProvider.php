@@ -14,8 +14,8 @@ use App\Infrastructure\Booking\Adapters\DatabaseOfficeSchedule;
 use App\Infrastructure\Booking\Adapters\DatabaseRoomProvider;
 use App\Infrastructure\Booking\Adapters\DatabaseUserProvider;
 use App\Infrastructure\Booking\Logging\FileBookingLogger;
-use App\Infrastructure\Booking\Persistence\EloquentBookingQueryRepository;
-use App\Infrastructure\Booking\Persistence\EloquentBookingRepository;
+use App\Infrastructure\Booking\Persistence\Eloquent\EloquentBookingQueryRepository;
+use App\Infrastructure\Booking\Persistence\Eloquent\EloquentBookingRepository;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
 

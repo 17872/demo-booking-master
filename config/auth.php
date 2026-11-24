@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\User;
+use App\Infrastructure\User\Persistence\Eloquent\User;
 
 return [
 

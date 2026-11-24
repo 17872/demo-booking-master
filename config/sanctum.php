@@ -84,4 +84,8 @@ return [
         'validate_csrf_token' => ValidateCsrfToken::class,
     ],
 
+    'providers' => [
+        'users' => App\Infrastructure\User\Persistence\Eloquent\User::class,
+    ],
+
 ];

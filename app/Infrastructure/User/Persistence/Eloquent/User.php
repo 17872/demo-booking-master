@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Models;
+namespace App\Infrastructure\User\Persistence\Eloquent;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Infrastructure\Booking\Persistence\Eloquent\Booking;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -35,5 +36,10 @@ class User extends Authenticatable
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);
+    }
+
+    protected static function newFactory()
+    {
+        return UserFactory::new();
     }
 }

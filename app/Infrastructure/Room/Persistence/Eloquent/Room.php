@@ -1,7 +1,9 @@
 <?php
 
-namespace App\Models;
+namespace App\Infrastructure\Room\Persistence\Eloquent;
 
+use App\Infrastructure\Booking\Persistence\Eloquent\Booking;
+use App\Infrastructure\Office\Persistence\Eloquent\Office;
 use Database\Factories\RoomFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -23,5 +25,10 @@ class Room extends Model
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);
+    }
+
+    protected static function newFactory()
+    {
+        return RoomFactory::new();
     }
 }

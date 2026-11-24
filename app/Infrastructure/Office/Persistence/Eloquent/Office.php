@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Models;
+namespace App\Infrastructure\Office\Persistence\Eloquent;
 
+use App\Infrastructure\Room\Persistence\Eloquent\Room;
 use Database\Factories\OfficeFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -17,5 +18,10 @@ class Office extends Model
     public function rooms(): HasMany
     {
         return $this->hasMany(Room::class);
+    }
+
+    protected static function newFactory()
+    {
+        return OfficeFactory::new();
     }
 }

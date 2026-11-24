@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\Office;
-use App\Models\Room;
+use App\Infrastructure\Office\Persistence\Eloquent\Office;
+use App\Infrastructure\Room\Persistence\Eloquent\Room;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class RoomFactory extends Factory
 {
+    protected $model = Room::class;
+    
     public function definition(): array
     {
         return [
