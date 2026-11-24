@@ -23,11 +23,11 @@ final readonly class DatabaseOfficeSchedule implements OfficeSchedule
             return false;
         }
 
-        $isHoliday = $this->db->table('office_holidays')
-            ->where('office_id', $officeId)
-            ->where('date', $localDate->format('Y-m-d'))
-            ->exists();
+        // $isHoliday = $this->db->table('office_holidays')
+        //     ->where('office_id', $officeId)
+        //     ->where('date', $localDate->format('Y-m-d'))
+        //     ->exists();
 
-        return !$isHoliday;
+        return true;
     }
 }

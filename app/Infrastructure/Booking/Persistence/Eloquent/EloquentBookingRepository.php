@@ -46,7 +46,8 @@ final readonly class EloquentBookingRepository implements BookingRepository, Boo
                 $this->db->table('bookings')->insert([
                     'id' => $booking->id->toString(),
                     'room_id' => $booking->roomId,
-                    'author_id' => $booking->authorId,
+                    'user_id' => $booking->userId,
+                    'title' =>  $booking->title,
                     'starts_at' => $booking->slot->startUtc(),
                     'ends_at' => $booking->slot->endUtc(),
                     'created_at' => $now,
@@ -85,7 +86,8 @@ final readonly class EloquentBookingRepository implements BookingRepository, Boo
         return Booking::restore(
             id: Uuid::fromString((string) $record->id),
             roomId: (string) $record->room_id,
-            authorId: (string) $record->author_id,
+            userId: (string) $record->user_id,
+            title: (string) $record->title,
             slot: BookingSlot::fromUtc(
                 startUtc: new DateTimeImmutable((string) $record->starts_at, new DateTimeZone('UTC')),
                 endUtc: new DateTimeImmutable((string) $record->ends_at, new DateTimeZone('UTC')),
@@ -113,10 +115,10 @@ final readonly class EloquentBookingRepository implements BookingRepository, Boo
     /**
      * @return list<BookingReadModel>
      */
-    public function getByAuthor(string $authorId, int $limit, int $offset): array
+    public function getByAuthor(string $userId, int $limit, int $offset): array
     {
         $records = $this->db->table('bookings')
-            ->where('author_id', $authorId)
+            ->where('user_id', $userId)
             ->orderByDesc('starts_at')
             ->limit($limit)
             ->offset($offset)
@@ -131,10 +133,10 @@ final readonly class EloquentBookingRepository implements BookingRepository, Boo
         return $bookings;
     }
 
-    public function countByAuthor(string $authorId): int
+    public function countByAuthor(string $userId): int
     {
         return $this->db->table('bookings')
-            ->where('author_id', $authorId)
+            ->where('user_id', $userId)
             ->count();
     }
 
@@ -167,7 +169,7 @@ final readonly class EloquentBookingRepository implements BookingRepository, Boo
             $bookings[] = new RoomBookingsForTodayReadModel(
                 id: Uuid::fromString($record->id),
                 roomId: $record->room_id,
-                authorId: $record->author_id,
+                userId: $record->user_id,
                 startsAtUtc: $slot->startUtc(),
                 endsAtUtc: $slot->endUtc(),
                 durationMinutes: $slot->durationInMinutes(),

@@ -51,7 +51,8 @@ final class CancelBookingHandlerTest extends TestCase
         $booking = Booking::create(
             id: $bookingId,
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: $this->createSlot(),
         );
 
@@ -110,7 +111,8 @@ final class CancelBookingHandlerTest extends TestCase
         $booking = Booking::create(
             id: $bookingId,
             roomId: 'room-1',
-            authorId: 'user-1', // автор
+            userId: 'user-1', // автор
+            title: 'test-1',
             slot: $this->createSlot(),
         );
 
@@ -139,7 +141,8 @@ final class CancelBookingHandlerTest extends TestCase
         $booking = Booking::create(
             id: $bookingId,
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: $this->createSlot(),
         );
 

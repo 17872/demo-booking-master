@@ -32,7 +32,7 @@ final class FileBookingLoggerTest extends TestCase
                 return $message === 'Booking created'
                     && $context['booking_id'] === $bookingId->toString()
                     && $context['room_id'] === 'room-1'
-                    && $context['author_id'] === 'user-1'
+                    && $context['user_id'] === 'user-1'
                     && $context['duration_minutes'] === 60
                     && isset($context['starts_at_utc'])
                     && isset($context['ends_at_utc']);
@@ -62,7 +62,7 @@ final class FileBookingLoggerTest extends TestCase
                 return $message === 'Booking cancelled'
                     && $context['booking_id'] === $bookingId->toString()
                     && $context['room_id'] === 'room-1'
-                    && $context['author_id'] === 'user-1';
+                    && $context['user_id'] === 'user-1';
             });
 
         $logger = new FileBookingLogger($psrLogger);

@@ -20,13 +20,13 @@ final readonly class GetMyBookingsHandler
     /**
      * @return array{data: list<BookingReadModel>, total: int, page: int, per_page: int}
      */
-    public function handle(string $authorId, int $page = 1, int $perPage = self::DEFAULT_LIMIT): array
+    public function handle(string $userId, int $page = 1, int $perPage = self::DEFAULT_LIMIT): array
     {
         $perPage = min($perPage, self::MAX_LIMIT);
         $offset = ($page - 1) * $perPage;
 
-        $bookings = $this->queryRepository->getByAuthor($authorId, $perPage, $offset);
-        $total = $this->queryRepository->countByAuthor($authorId);
+        $bookings = $this->queryRepository->getByAuthor($userId, $perPage, $offset);
+        $total = $this->queryRepository->countByAuthor($userId);
 
         return [
             'data' => $bookings,

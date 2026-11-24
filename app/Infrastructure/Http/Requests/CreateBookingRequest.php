@@ -20,6 +20,7 @@ final class CreateBookingRequest extends FormRequest
     {
         return [
             'room_id' => ['required', 'uuid'],
+            'title' => ['required','string', ''], ///Поменять regex
             'starts_at' => [
                 'required',
                 'string',

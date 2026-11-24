@@ -11,13 +11,13 @@ interface BookingLogger
     public function logCreated(
         UuidInterface $bookingId,
         string $roomId,
-        string $authorId,
+        string $userId,
         BookingSlot $slot,
     ): void;
 
     public function logCancelled(
         UuidInterface $bookingId,
         string $roomId,
-        string $authorId,
+        string $userId,
     ): void;
 }

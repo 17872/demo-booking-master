@@ -8,7 +8,8 @@ final readonly class CreateBookingCommand
 {
     public function __construct(
         public string $roomId,
-        public string $authorId,
+        public string $userId,
+        public string $title,
         public string $startsAtIso,
         public string $endsAtIso,
     ) {

@@ -23,10 +23,10 @@ final readonly class EloquentBookingQueryRepository implements BookingQueryRepos
     /**
      * @return list<BookingReadModel>
      */
-    public function getByAuthor(string $authorId, int $limit, int $offset): array
+    public function getByAuthor(string $userId, int $limit, int $offset): array
     {
         $records = $this->db->table('bookings')
-            ->where('author_id', $authorId)
+            ->where('user_id', $userId)
             ->orderByDesc('starts_at')
             ->limit($limit)
             ->offset($offset)
@@ -41,10 +41,10 @@ final readonly class EloquentBookingQueryRepository implements BookingQueryRepos
         return $bookings;
     }
 
-    public function countByAuthor(string $authorId): int
+    public function countByAuthor(string $userId): int
     {
         return $this->db->table('bookings')
-            ->where('author_id', $authorId)
+            ->where('user_id', $userId)
             ->count();
     }
 
@@ -79,7 +79,7 @@ final readonly class EloquentBookingQueryRepository implements BookingQueryRepos
             $bookings[] = new RoomBookingsForTodayReadModel(
                 id: Uuid::fromString($record->id),
                 roomId: $record->room_id,
-                authorId: $record->author_id,
+                userId: $record->user_id,
                 startsAtUtc: $slot->startUtc(),
                 endsAtUtc: $slot->endUtc(),
                 durationMinutes: $slot->durationInMinutes(),

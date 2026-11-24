@@ -34,7 +34,7 @@ final readonly class CreateBookingHandler
     public function handle(CreateBookingCommand $command): void
     {
         $room = $this->rooms->getById($command->roomId);
-        $this->users->getById($command->authorId);
+        $this->users->getById($command->userId);
 
         $officeTimezone = new DateTimeZone($room->timezone);
 
@@ -49,7 +49,8 @@ final readonly class CreateBookingHandler
         $booking = Booking::create(
             id: Uuid::uuid4(),
             roomId: $room->id,
-            authorId: $command->authorId,
+            userId: $command->userId,
+            title: $command->title,
             slot: $slot,
         );
 
@@ -58,7 +59,7 @@ final readonly class CreateBookingHandler
         $this->logger->logCreated(
             bookingId: $booking->id,
             roomId: $booking->roomId,
-            authorId: $booking->authorId,
+            userId: $booking->userId,
             slot: $booking->slot,
         );
     }

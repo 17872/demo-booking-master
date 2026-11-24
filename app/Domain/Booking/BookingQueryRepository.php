@@ -11,9 +11,9 @@ interface BookingQueryRepository
     /**
      * @return list<BookingReadModel>
      */
-    public function getByAuthor(string $authorId, int $limit, int $offset): array;
+    public function getByAuthor(string $userId, int $limit, int $offset): array;
 
-    public function countByAuthor(string $authorId): int;
+    public function countByAuthor(string $userId): int;
 
     /**
      * Возвращает брони комнаты, пересекающиеся с указанным локальным днём.

@@ -30,7 +30,7 @@ final readonly class CancelBookingHandler
         $this->logger->logCancelled(
             bookingId: $booking->id,
             roomId: $booking->roomId,
-            authorId: $booking->authorId,
+            userId: $booking->userId,
         );
     }
 }

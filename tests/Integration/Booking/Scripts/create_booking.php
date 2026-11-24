@@ -33,7 +33,8 @@ try {
     $booking = Booking::create(
         id: Uuid::uuid4(),
         roomId: 'room-1',
-        authorId: $userId,
+        userId: $userId,
+        title: 'test-1',
         slot: $slot,
     );
 

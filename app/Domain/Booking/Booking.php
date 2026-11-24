@@ -12,7 +12,8 @@ final class Booking
     private function __construct(
         public readonly UuidInterface $id,
         public readonly string $roomId,
-        public readonly string $authorId,
+        public readonly string $userId,
+        public readonly string $title,
         public readonly BookingSlot $slot,
     ) {
     }
@@ -20,13 +21,15 @@ final class Booking
     public static function create(
         UuidInterface $id,
         string $roomId,
-        string $authorId,
+        string $userId,
+        string $title,
         BookingSlot $slot,
     ): self {
         return new self(
             id: $id,
             roomId: $roomId,
-            authorId: $authorId,
+            userId: $userId,
+            title: $title,
             slot: $slot,
         );
     }
@@ -34,20 +37,22 @@ final class Booking
     public static function restore(
         UuidInterface $id,
         string $roomId,
-        string $authorId,
+        string $userId,
+        string $title,
         BookingSlot $slot,
     ): self {
         return new self(
             id: $id,
             roomId: $roomId,
-            authorId: $authorId,
+            userId: $userId,
+            title: $title,
             slot: $slot,
         );
     }
 
     public function ensureCanBeCancelledBy(string $userId): void
     {
-        if ($this->authorId !== $userId) {
+        if ($this->userId !== $userId) {
             throw new NotBookingAuthorException('Only the author can cancel this booking.');
         }
     }

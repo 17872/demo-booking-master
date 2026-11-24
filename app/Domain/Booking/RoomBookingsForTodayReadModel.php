@@ -12,7 +12,7 @@ final readonly class RoomBookingsForTodayReadModel
     public function __construct(
         public UuidInterface $id,
         public string $roomId,
-        public string $authorId,
+        public string $userId,
         public DateTimeImmutable $startsAtUtc,
         public DateTimeImmutable $endsAtUtc,
         public int $durationMinutes,

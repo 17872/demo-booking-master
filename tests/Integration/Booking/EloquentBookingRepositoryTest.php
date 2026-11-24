@@ -43,7 +43,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: $this->createSlot('10:00', '11:00'),
         );
 
@@ -60,7 +61,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking1 = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: $this->createSlot('10:00', '11:00'),
         );
         $this->repository->saveExclusively($booking1);
@@ -68,7 +70,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking2 = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: $this->createSlot('10:30', '11:30'),
         );
 
@@ -85,7 +88,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking1 = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: $this->createSlot('10:00', '11:00'),
         );
         $this->repository->saveExclusively($booking1);
@@ -93,7 +97,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking2 = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: $this->createSlot('11:00', '12:00'),
         );
 
@@ -111,7 +116,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking1 = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: $this->createSlot('10:00', '11:00'),
         );
         $this->repository->saveExclusively($booking1);
@@ -119,7 +125,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking2 = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-2',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: $this->createSlot('10:00', '11:00'),
         );
         $this->repository->saveExclusively($booking2);
@@ -135,7 +142,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: $this->createSlot('10:00', '11:00'),
         );
         $this->repository->saveExclusively($booking);
@@ -150,7 +158,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: $this->createSlot('10:00', '11:00'),
         );
 
@@ -168,7 +177,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking = Booking::create(
             id: $bookingId,
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: $this->createSlot('10:00', '11:00'),
         );
         $this->repository->saveExclusively($booking);
@@ -177,7 +187,7 @@ final class EloquentBookingRepositoryTest extends TestCase
 
         self::assertSame($bookingId->toString(), $restored->id->toString());
         self::assertSame('room-1', $restored->roomId);
-        self::assertSame('user-1', $restored->authorId);
+        self::assertSame('user-1', $restored->userId);
         self::assertSame(60, $restored->slot->durationInMinutes());
     }
 
@@ -199,7 +209,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking1 = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: $this->createSlot('10:00', '11:00'),
         );
         $this->repository->saveExclusively($booking1);
@@ -208,7 +219,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking2 = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: 'user-2',
+            userId: 'user-2',
+            title: 'test-1',
             slot: $this->createSlot('10:30', '11:30'),
         );
 
@@ -273,7 +285,8 @@ final class EloquentBookingRepositoryTest extends TestCase
             $booking = Booking::create(
                 id: Uuid::uuid4(),
                 roomId: 'room-1',
-                authorId: 'user-1',
+                userId: 'user-1',
+                title: 'test-1',
                 slot: $this->createSlot($time, $this->addHour($time)),
             );
             $this->repository->saveExclusively($booking);
@@ -283,7 +296,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: 'user-2',
+            userId: 'user-2',
+            title: 'test-1',
             slot: $this->createSlot('16:00', '17:00'),
         );
         $this->repository->saveExclusively($booking);
@@ -303,7 +317,8 @@ final class EloquentBookingRepositoryTest extends TestCase
             $booking = Booking::create(
                 id: Uuid::uuid4(),
                 roomId: 'room-1',
-                authorId: 'user-1',
+                userId: 'user-1',
+                title: 'test-1',
                 slot: $this->createSlot($time, $this->addHour($time)),
             );
             $this->repository->saveExclusively($booking);
@@ -329,7 +344,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking1 = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: BookingSlot::fromClientTimes(
                 start: new DateTimeImmutable('2026-11-09 10:00:00', $officeTz),
                 end: new DateTimeImmutable('2026-11-09 11:00:00', $officeTz),
@@ -342,7 +358,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking2 = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: BookingSlot::fromClientTimes(
                 start: new DateTimeImmutable('2026-11-10 10:00:00', $officeTz),
                 end: new DateTimeImmutable('2026-11-10 11:00:00', $officeTz),
@@ -374,7 +391,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking2 = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: BookingSlot::fromClientTimes(
                 start: new DateTimeImmutable('2026-11-09 14:00:00', $officeTz),
                 end: new DateTimeImmutable('2026-11-09 15:00:00', $officeTz),
@@ -386,7 +404,8 @@ final class EloquentBookingRepositoryTest extends TestCase
         $booking1 = Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: BookingSlot::fromClientTimes(
                 start: new DateTimeImmutable('2026-11-09 10:00:00', $officeTz),
                 end: new DateTimeImmutable('2026-11-09 11:00:00', $officeTz),

@@ -55,7 +55,8 @@ final class CreateBookingHandlerTest extends TestCase
     {
         $command = new CreateBookingCommand(
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'title-1',
             startsAtIso: '2026-11-09T10:00:00+03:00',
             endsAtIso: '2026-11-09T11:00:00+03:00',
         );
@@ -102,7 +103,8 @@ final class CreateBookingHandlerTest extends TestCase
     {
         $command = new CreateBookingCommand(
             roomId: 'non-existent',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'title-1',
             startsAtIso: '2026-11-09T10:00:00+03:00',
             endsAtIso: '2026-11-09T11:00:00+03:00',
         );
@@ -127,7 +129,8 @@ final class CreateBookingHandlerTest extends TestCase
     {
         $command = new CreateBookingCommand(
             roomId: 'room-1',
-            authorId: 'non-existent',
+            userId: 'non-existent',
+            title: 'title-1',
             startsAtIso: '2026-11-09T10:00:00+03:00',
             endsAtIso: '2026-11-09T11:00:00+03:00',
         );
@@ -156,7 +159,8 @@ final class CreateBookingHandlerTest extends TestCase
     {
         $command = new CreateBookingCommand(
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'title-1',
             startsAtIso: '2026-11-09T10:00:00+03:00',
             endsAtIso: '2026-11-09T11:00:00+03:00',
         );
@@ -189,7 +193,8 @@ final class CreateBookingHandlerTest extends TestCase
     {
         $command = new CreateBookingCommand(
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'title-1',
             startsAtIso: '2026-11-09T10:00:00+03:00',
             endsAtIso: '2026-11-09T11:00:00+03:00',
         );
@@ -226,7 +231,8 @@ final class CreateBookingHandlerTest extends TestCase
     {
         $command = new CreateBookingCommand(
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'title-1',
             startsAtIso: '2026-11-09T10:00:00+03:00',
             endsAtIso: '2026-11-09T11:00:00+03:00',
         );

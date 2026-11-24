@@ -19,13 +19,13 @@ final readonly class FileBookingLogger implements BookingLogger
     public function logCreated(
         UuidInterface $bookingId,
         string $roomId,
-        string $authorId,
+        string $userId,
         BookingSlot $slot,
     ): void {
         $this->logger->info('Booking created', [
             'booking_id' => $bookingId->toString(),
             'room_id' => $roomId,
-            'author_id' => $authorId,
+            'user_id' => $userId,
             'starts_at_utc' => $slot->startUtc()->format('c'),
             'ends_at_utc' => $slot->endUtc()->format('c'),
             'duration_minutes' => $slot->durationInMinutes(),
@@ -35,12 +35,12 @@ final readonly class FileBookingLogger implements BookingLogger
     public function logCancelled(
         UuidInterface $bookingId,
         string $roomId,
-        string $authorId,
+        string $userId,
     ): void {
         $this->logger->info('Booking cancelled', [
             'booking_id' => $bookingId->toString(),
             'room_id' => $roomId,
-            'author_id' => $authorId,
+            'user_id' => $userId,
         ]);
     }
 }

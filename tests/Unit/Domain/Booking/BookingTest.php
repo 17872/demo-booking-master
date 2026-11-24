@@ -18,7 +18,7 @@ final class BookingTest extends TestCase
     #[Test]
     public function authorCanCancelOwnBooking(): void
     {
-        $booking = $this->createBooking(authorId: 'user-1');
+        $booking = $this->createBooking(userId: 'user-1');
 
         $booking->ensureCanBeCancelledBy('user-1');
 
@@ -29,7 +29,7 @@ final class BookingTest extends TestCase
     #[Test]
     public function nonAuthorCannotCancelBooking(): void
     {
-        $booking = $this->createBooking(authorId: 'user-1');
+        $booking = $this->createBooking(userId: 'user-1');
 
         $this->expectException(NotBookingAuthorException::class);
 
@@ -45,22 +45,24 @@ final class BookingTest extends TestCase
         $booking = Booking::create(
             id: $id,
             roomId: 'room-1',
-            authorId: 'user-1',
+            userId: 'user-1',
+            title: 'test-1',
             slot: $slot,
         );
 
         self::assertSame($id->toString(), $booking->id->toString());
         self::assertSame('room-1', $booking->roomId);
-        self::assertSame('user-1', $booking->authorId);
+        self::assertSame('user-1', $booking->userId);
         self::assertSame($slot, $booking->slot);
     }
 
-    private function createBooking(string $authorId): Booking
+    private function createBooking(string $userId): Booking
     {
         return Booking::create(
             id: Uuid::uuid4(),
             roomId: 'room-1',
-            authorId: $authorId,
+            userId: $userId,
+            title: 'test-1',
             slot: $this->createSlot(),
         );
     }

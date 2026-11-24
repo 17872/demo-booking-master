@@ -21,7 +21,13 @@ final readonly class DatabaseRoomProvider implements RoomProvider
     public function getById(string $roomId): RoomReadModel
     {
         $record = $this->db->table('rooms')
-            ->where('id', $roomId)
+            ->join('offices', 'offices.id', '=', 'rooms.office_id')
+            ->where('rooms.id', $roomId)
+            ->select([
+                'rooms.id',
+                'rooms.office_id',
+                'offices.timezone',
+            ])
             ->first();
 
         if ($record === null) {

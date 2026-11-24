@@ -327,7 +327,7 @@ final class BookingControllerTest extends TestCase
                 new RoomBookingsForTodayReadModel(
                     id: Uuid::uuid4(),
                     roomId: 'room-1',
-                    authorId: 'user-1',
+                    userId: 'user-1',
                     startsAtUtc: new DateTimeImmutable('2026-11-09 07:00:00', new DateTimeZone('UTC')),
                     endsAtUtc: new DateTimeImmutable('2026-11-09 08:00:00', new DateTimeZone('UTC')),
                     durationMinutes: 60,
@@ -341,7 +341,7 @@ final class BookingControllerTest extends TestCase
         $response->assertStatus(200)
             ->assertJsonStructure([
                 'data' => [
-                    '*' => ['id', 'room_id', 'author_id', 'starts_at', 'ends_at', 'duration_minutes'],
+                    '*' => ['id', 'room_id', 'user_id', 'starts_at', 'ends_at', 'duration_minutes'],
                 ],
                 'meta' => ['date', 'timezone', 'total'],
             ]);

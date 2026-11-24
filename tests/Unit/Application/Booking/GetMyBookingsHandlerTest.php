@@ -54,7 +54,7 @@ final class GetMyBookingsHandlerTest extends TestCase
             ->with('user-1')
             ->willReturn(1);
 
-        $result = $this->handler->handle(authorId: 'user-1', page: 1, perPage: 20);
+        $result = $this->handler->handle(userId: 'user-1', page: 1, perPage: 20);
 
         self::assertSame($bookings, $result['data']);
         self::assertSame(1, $result['total']);
@@ -77,7 +77,7 @@ final class GetMyBookingsHandlerTest extends TestCase
             ->with('user-1')
             ->willReturn(0);
 
-        $result = $this->handler->handle(authorId: 'user-1', page: 1, perPage: 500);
+        $result = $this->handler->handle(userId: 'user-1', page: 1, perPage: 500);
 
         self::assertSame(100, $result['per_page']);
     }
@@ -97,7 +97,7 @@ final class GetMyBookingsHandlerTest extends TestCase
             ->with('user-1')
             ->willReturn(25);
 
-        $result = $this->handler->handle(authorId: 'user-1', page: 2, perPage: 20);
+        $result = $this->handler->handle(userId: 'user-1', page: 2, perPage: 20);
 
         self::assertSame(2, $result['page']);
         self::assertSame(25, $result['total']);
@@ -116,7 +116,7 @@ final class GetMyBookingsHandlerTest extends TestCase
             ->method('countByAuthor')
             ->willReturn(0);
 
-        $result = $this->handler->handle(authorId: 'user-1');
+        $result = $this->handler->handle(userId: 'user-1');
 
         self::assertSame([], $result['data']);
         self::assertSame(0, $result['total']);

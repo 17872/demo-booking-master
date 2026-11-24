@@ -33,7 +33,7 @@ final readonly class RoomBookingController
                 static fn (RoomBookingsForTodayReadModel $booking): array => [
                     'id' => $booking->id->toString(),
                     'room_id' => $booking->roomId,
-                    'author_id' => $booking->authorId,
+                    'user_id' => $booking->userId,
                     'starts_at' => $booking->startsAtUtc->format('c'),
                     'ends_at' => $booking->endsAtUtc->format('c'),
                     'duration_minutes' => $booking->durationMinutes,

@@ -49,7 +49,7 @@ final readonly class BookingController
         $perPage = (int) $request->query('per_page', 20);
 
         $result = $this->getMyBookingsHandler->handle(
-            authorId: $this->userId($request),
+            userId: $this->userId($request),
             page: $page,
             perPage: $perPage,
         );
@@ -81,7 +81,8 @@ final readonly class BookingController
         try {
             $this->createHandler->handle(new CreateBookingCommand(
                 roomId: (string) $request->validated('room_id'),
-                authorId: $this->userId($request),
+                userId: $this->userId($request),
+                title: (string) $request->validated('title'),
                 startsAtIso: (string) $request->validated('starts_at'),
                 endsAtIso: (string) $request->validated('ends_at'),
             ));
