@@ -35,21 +35,21 @@ final readonly class EloquentBookingRepository implements BookingRepository, Boo
     {
         try {
             $this->db->transaction(function () use ($booking): void {
-                $this->lockRoom($booking->roomId);
+                $this->lockRoom($booking->getRoomId());
 
-                if ($this->hasOverlap($booking->roomId, $booking->slot)) {
+                if ($this->hasOverlap($booking->getRoomId(), $booking->getSlot())) {
                     throw new RoomAlreadyBookedException('Room is already booked for this time slot.');
                 }
 
                 $now = new DateTimeImmutable();
 
                 $this->db->table('bookings')->insert([
-                    'id' => $booking->id->toString(),
-                    'room_id' => $booking->roomId,
-                    'user_id' => $booking->userId,
-                    'title' =>  $booking->title,
-                    'starts_at' => $booking->slot->startUtc(),
-                    'ends_at' => $booking->slot->endUtc(),
+                    'id' => $booking->getId()->toString(),
+                    'room_id' => $booking->getRoomId(),
+                    'user_id' => $booking->getUserId(),
+                    'title' =>  $booking->getTitle(),
+                    'starts_at' => $booking->getSlot()->startUtc(),
+                    'ends_at' => $booking->getSlot()->endUtc(),
                     'created_at' => $now,
                     'updated_at' => $now,
                 ]);
@@ -98,15 +98,15 @@ final readonly class EloquentBookingRepository implements BookingRepository, Boo
     public function deleteExclusively(Booking $booking): void
     {
         $this->db->transaction(function () use ($booking): void {
-            $this->lockRoom($booking->roomId);
+            $this->lockRoom($booking->getRoomId());
 
             $deleted = $this->db->table('bookings')
-                ->where('id', $booking->id->toString())
+                ->where('id', $booking->getId()->toString())
                 ->delete();
 
             if ($deleted === 0) {
                 throw new BookingNotFoundException(
-                    sprintf('Booking %s not found.', $booking->id->toString()),
+                    sprintf('Booking %s not found.', $booking->getId()->toString()),
                 );
             }
         });

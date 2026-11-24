@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Infrastructure\Room\Persistence\Eloquent;
 
 use App\Infrastructure\Booking\Persistence\Eloquent\Booking;

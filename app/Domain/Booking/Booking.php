@@ -10,11 +10,11 @@ use Ramsey\Uuid\UuidInterface;
 final class Booking
 {
     private function __construct(
-        public readonly UuidInterface $id,
-        public readonly string $roomId,
-        public readonly string $userId,
-        public readonly string $title,
-        public readonly BookingSlot $slot,
+        private readonly UuidInterface $id,
+        private readonly string $roomId,
+        private readonly string $userId,
+        private string $title,
+        private BookingSlot $slot,
     ) {
     }
 
@@ -48,6 +48,31 @@ final class Booking
             title: $title,
             slot: $slot,
         );
+    }
+
+    public function getId(): UuidInterface
+    {
+        return $this->id;
+    }
+
+    public function getRoomId(): string
+    {
+        return $this->roomId;
+    }
+
+    public function getUserId(): string
+    {
+        return $this->userId;
+    }
+
+    public function getTitle(): string
+    {
+        return $this->title;
+    }
+
+    public function getSlot(): BookingSlot
+    {
+        return $this->slot;
     }
 
     public function ensureCanBeCancelledBy(string $userId): void

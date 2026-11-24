@@ -57,10 +57,10 @@ final readonly class CreateBookingHandler
         $this->bookings->saveExclusively($booking);
 
         $this->logger->logCreated(
-            bookingId: $booking->id,
-            roomId: $booking->roomId,
-            userId: $booking->userId,
-            slot: $booking->slot,
+            bookingId: $booking->getId(),
+            roomId: $booking->getRoomId(),
+            userId: $booking->getUserId(),
+            slot: $booking->getSlot(),
         );
     }
 

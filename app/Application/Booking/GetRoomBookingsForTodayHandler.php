@@ -11,8 +11,6 @@ use App\Domain\Booking\RoomProvider;
 use DateTimeImmutable;
 use DateTimeZone;
 
-use function sprintf;
-
 final readonly class GetRoomBookingsForTodayHandler
 {
     public function __construct(

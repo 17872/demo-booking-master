@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Infrastructure\Office\Persistence\Eloquent;
 
 use App\Infrastructure\Room\Persistence\Eloquent\Room;

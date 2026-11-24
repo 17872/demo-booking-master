@@ -50,10 +50,10 @@ final class BookingTest extends TestCase
             slot: $slot,
         );
 
-        self::assertSame($id->toString(), $booking->id->toString());
-        self::assertSame('room-1', $booking->roomId);
-        self::assertSame('user-1', $booking->userId);
-        self::assertSame($slot, $booking->slot);
+        self::assertSame($id->toString(), $booking->getId()->toString());
+        self::assertSame('room-1', $booking->getRoomId());
+        self::assertSame('user-1', $booking->getUserId());
+        self::assertSame($slot, $booking->getSlot());
     }
 
     private function createBooking(string $userId): Booking

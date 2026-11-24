@@ -28,9 +28,9 @@ final readonly class CancelBookingHandler
         $this->bookings->deleteExclusively($booking);
 
         $this->logger->logCancelled(
-            bookingId: $booking->id,
-            roomId: $booking->roomId,
-            userId: $booking->userId,
+            bookingId: $booking->getId(),
+            roomId: $booking->getRoomId(),
+            userId: $booking->getUserId(),
         );
     }
 }

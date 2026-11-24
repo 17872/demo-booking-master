@@ -9,16 +9,22 @@ use App\Domain\Booking\BookingSlot;
 use App\Domain\Booking\Exceptions\BookingNotFoundException;
 use App\Domain\Booking\Exceptions\RoomAlreadyBookedException;
 use App\Infrastructure\Booking\Persistence\EloquentBookingRepository;
+
+use function base_path;
+
 use DateTimeImmutable;
 use DateTimeZone;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+
+use function proc_close;
+
 use Ramsey\Uuid\Uuid;
+
+use function stream_get_contents;
+
 use Tests\TestCase;
 
-use function base_path;
-use function proc_close;
-use function stream_get_contents;
 use function trim;
 
 final class EloquentBookingRepositoryTest extends TestCase

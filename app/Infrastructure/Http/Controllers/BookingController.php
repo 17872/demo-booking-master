@@ -24,9 +24,9 @@ use App\Infrastructure\Http\Requests\CancelBookingRequest;
 use App\Infrastructure\Http\Requests\CreateBookingRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
-use Symfony\Component\HttpKernel\Exception\ForbiddenHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
@@ -119,7 +119,7 @@ final readonly class BookingController
         } catch (BookingNotFoundException $exception) {
             throw new NotFoundHttpException($exception->getMessage(), $exception);
         } catch (NotBookingAuthorException $exception) {
-            throw new ForbiddenHttpException($exception->getMessage(), $exception);
+            throw new AccessDeniedHttpException($exception->getMessage(), $exception);
         }
 
         return new JsonResponse(
