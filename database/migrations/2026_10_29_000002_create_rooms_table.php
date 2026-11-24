@@ -4,13 +4,12 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     public function up(): void
     {
         Schema::create('rooms', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('office_id')->constrained();
+            $table->uuid('id')->primary();
+            $table->foreignUuid('office_id')->constrained();
             $table->string('name');
             $table->unsignedSmallInteger('capacity');
             $table->timestamps();
