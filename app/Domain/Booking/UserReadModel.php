@@ -8,5 +8,6 @@ final readonly class UserReadModel
 {
     public function __construct(
         public string $id,
-    ) {}
+    ) {
+    }
 }

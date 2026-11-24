@@ -28,7 +28,8 @@ final readonly class CreateBookingHandler
         private BookingCreationPolicy $policy,
         private BookingRepository $bookings,
         private BookingLogger $logger,
-    ) {}
+    ) {
+    }
 
     public function handle(CreateBookingCommand $command): void
     {

@@ -14,7 +14,8 @@ final class Booking
         public readonly string $roomId,
         public readonly string $authorId,
         public readonly BookingSlot $slot,
-    ) {}
+    ) {
+    }
 
     public static function create(
         UuidInterface $id,

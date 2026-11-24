@@ -15,7 +15,8 @@ final readonly class DatabaseRoomProvider implements RoomProvider
 {
     public function __construct(
         private ConnectionInterface $db,
-    ) {}
+    ) {
+    }
 
     public function getById(string $roomId): RoomReadModel
     {

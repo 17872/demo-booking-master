@@ -18,7 +18,8 @@ final readonly class GetRoomBookingsForTodayHandler
     public function __construct(
         private RoomProvider $rooms,
         private BookingQueryRepository $queryRepository,
-    ) {}
+    ) {
+    }
 
     /**
      * @return array{

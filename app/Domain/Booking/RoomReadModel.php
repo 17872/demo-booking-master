@@ -10,5 +10,6 @@ final readonly class RoomReadModel
         public string $id,
         public string $officeId,
         public string $timezone,
-    ) {}
+    ) {
+    }
 }

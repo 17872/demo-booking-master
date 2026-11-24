@@ -15,5 +15,6 @@ final readonly class BookingReadModel
         public DateTimeImmutable $startsAtUtc,
         public DateTimeImmutable $endsAtUtc,
         public int $durationMinutes,
-    ) {}
+    ) {
+    }
 }

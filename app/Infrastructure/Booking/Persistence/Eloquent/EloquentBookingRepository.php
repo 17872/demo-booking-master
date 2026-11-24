@@ -28,7 +28,8 @@ final readonly class EloquentBookingRepository implements BookingRepository, Boo
 {
     public function __construct(
         private ConnectionInterface $db,
-    ) {}
+    ) {
+    }
 
     public function saveExclusively(Booking $booking): void
     {

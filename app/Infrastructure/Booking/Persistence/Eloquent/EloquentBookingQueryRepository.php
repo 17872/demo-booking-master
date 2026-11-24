@@ -17,7 +17,8 @@ final readonly class EloquentBookingQueryRepository implements BookingQueryRepos
 {
     public function __construct(
         private ConnectionInterface $db,
-    ) {}
+    ) {
+    }
 
     /**
      * @return list<BookingReadModel>

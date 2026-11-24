@@ -37,7 +37,8 @@ final readonly class BookingController
         private CreateBookingHandler $createHandler,
         private CancelBookingHandler $cancelHandler,
         private GetMyBookingsHandler $getMyBookingsHandler,
-    ) {}
+    ) {
+    }
 
     /**
      * GET /api/bookings

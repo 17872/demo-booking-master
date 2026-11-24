@@ -14,7 +14,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Office extends Model
 {
     /** @use HasFactory<OfficeFactory> */
-    use HasFactory, HasUuids;
+    use HasFactory;
+    use HasUuids;
 
     public function rooms(): HasMany
     {

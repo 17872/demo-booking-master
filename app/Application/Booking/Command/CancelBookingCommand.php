@@ -9,5 +9,6 @@ final readonly class CancelBookingCommand
     public function __construct(
         public string $bookingId,
         public string $userId,
-    ) {}
+    ) {
+    }
 }

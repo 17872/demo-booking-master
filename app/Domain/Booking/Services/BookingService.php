@@ -17,7 +17,8 @@ final class BookingService
     public function __construct(
         private readonly OfficeCalendar $calendar,
         private readonly BookingRepository $bookings
-    ) {}
+    ) {
+    }
 
     public function book(Room $room, DateTimeImmutable $clientStart, DateTimeImmutable $clientEnd): void
     {

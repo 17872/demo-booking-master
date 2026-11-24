@@ -14,7 +14,8 @@ final readonly class CancelBookingHandler
     public function __construct(
         private BookingRepository $bookings,
         private BookingLogger $logger,
-    ) {}
+    ) {
+    }
 
     public function handle(CancelBookingCommand $command): void
     {

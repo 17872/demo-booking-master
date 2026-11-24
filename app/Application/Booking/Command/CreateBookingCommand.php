@@ -11,5 +11,6 @@ final readonly class CreateBookingCommand
         public string $authorId,
         public string $startsAtIso,
         public string $endsAtIso,
-    ) {}
+    ) {
+    }
 }

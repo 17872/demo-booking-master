@@ -6,4 +6,6 @@ namespace App\Domain\Booking\Exceptions;
 
 use DomainException;
 
-final class BookingNotFoundException extends DomainException {}
+final class BookingNotFoundException extends DomainException
+{
+}

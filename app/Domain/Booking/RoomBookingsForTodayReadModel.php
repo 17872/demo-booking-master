@@ -16,5 +16,6 @@ final readonly class RoomBookingsForTodayReadModel
         public DateTimeImmutable $startsAtUtc,
         public DateTimeImmutable $endsAtUtc,
         public int $durationMinutes,
-    ) {}
+    ) {
+    }
 }

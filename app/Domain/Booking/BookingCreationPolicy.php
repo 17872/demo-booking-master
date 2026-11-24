@@ -14,7 +14,8 @@ final readonly class BookingCreationPolicy
     public function __construct(
         private OfficeWorkingHours $workingHours,
         private OfficeSchedule $officeSchedule,
-    ) {}
+    ) {
+    }
 
     public function ensureCanCreate(
         RoomReadModel $room,

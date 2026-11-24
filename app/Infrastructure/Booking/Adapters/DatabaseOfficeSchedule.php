@@ -12,7 +12,8 @@ final readonly class DatabaseOfficeSchedule implements OfficeSchedule
 {
     public function __construct(
         private ConnectionInterface $db,
-    ) {}
+    ) {
+    }
 
     public function isWorkingDay(string $officeId, DateTimeImmutable $localDate): bool
     {

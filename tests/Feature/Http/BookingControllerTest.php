@@ -380,7 +380,7 @@ final class BookingControllerTest extends TestCase
     {
         $userProvider = Mockery::mock(UserProvider::class);
         $userProvider->shouldReceive('getById')
-            ->andReturnUsing(static fn(string $id): UserReadModel => new UserReadModel(id: $id));
+            ->andReturnUsing(static fn (string $id): UserReadModel => new UserReadModel(id: $id));
         $this->app->instance(UserProvider::class, $userProvider);
     }
 

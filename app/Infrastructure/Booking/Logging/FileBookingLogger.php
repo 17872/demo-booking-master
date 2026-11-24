@@ -13,7 +13,8 @@ final readonly class FileBookingLogger implements BookingLogger
 {
     public function __construct(
         private LoggerInterface $logger,
-    ) {}
+    ) {
+    }
 
     public function logCreated(
         UuidInterface $bookingId,

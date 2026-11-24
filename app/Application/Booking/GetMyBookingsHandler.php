@@ -14,7 +14,8 @@ final readonly class GetMyBookingsHandler
 
     public function __construct(
         private BookingQueryRepository $queryRepository,
-    ) {}
+    ) {
+    }
 
     /**
      * @return array{data: list<BookingReadModel>, total: int, page: int, per_page: int}

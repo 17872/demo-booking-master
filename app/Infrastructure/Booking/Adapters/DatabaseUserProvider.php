@@ -15,7 +15,8 @@ final readonly class DatabaseUserProvider implements UserProvider
 {
     public function __construct(
         private ConnectionInterface $db,
-    ) {}
+    ) {
+    }
 
     public function getById(string $userId): UserReadModel
     {

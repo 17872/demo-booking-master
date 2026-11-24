@@ -14,7 +14,8 @@ final readonly class RoomBookingController
 {
     public function __construct(
         private GetRoomBookingsForTodayHandler $getRoomBookingsForTodayHandler,
-    ) {}
+    ) {
+    }
 
     /**
      * GET /api/rooms/{room}/bookings/today
