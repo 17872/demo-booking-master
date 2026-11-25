@@ -8,5 +8,5 @@ use DateTimeImmutable;
 
 interface OfficeSchedule
 {
-    public function isWorkingDay(string $officeId, DateTimeImmutable $localDate): bool;
+    public function isWorkingDay(DateTimeImmutable $localDate): bool;
 }

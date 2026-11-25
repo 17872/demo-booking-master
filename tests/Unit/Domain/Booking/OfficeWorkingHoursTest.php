@@ -30,8 +30,6 @@ final class OfficeWorkingHoursTest extends TestCase
         $slot = $this->createSlot('09:00', '10:00');
 
         $this->policy->ensureSlotFits($slot, $this->officeTz);
-
-        self::assertTrue(true);
     }
 
     #[Test]
@@ -40,8 +38,6 @@ final class OfficeWorkingHoursTest extends TestCase
         $slot = $this->createSlot('19:00', '20:00');
 
         $this->policy->ensureSlotFits($slot, $this->officeTz);
-
-        self::assertTrue(true);
     }
 
     #[Test]

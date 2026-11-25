@@ -26,7 +26,7 @@ final readonly class BookingCreationPolicy
 
         $localDate = $slot->localStart($officeTimezone);
 
-        if (!$this->officeSchedule->isWorkingDay($room->officeId, $localDate)) {
+        if (!$this->officeSchedule->isWorkingDay($localDate)) {
             throw new OfficeIsClosedException(
                 sprintf('Office is closed on %s.', $localDate->format('Y-m-d')),
             );

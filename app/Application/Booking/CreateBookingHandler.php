@@ -15,13 +15,19 @@ use App\Domain\Booking\RoomProvider;
 use App\Domain\Booking\UserProvider;
 use DateTimeImmutable;
 use DateTimeZone;
-use Exception;
 use Ramsey\Uuid\Uuid;
 
 use function sprintf;
 
 final readonly class CreateBookingHandler
 {
+    private const array ISO_FORMATS = [
+        'Y-m-d\TH:i:sP',
+        'Y-m-d\TH:i:s\Z',
+        'Y-m-d\TH:i:s.uP',
+        'Y-m-d\TH:i:s.u\Z',
+    ];
+
     public function __construct(
         private RoomProvider $rooms,
         private UserProvider $users,
@@ -46,7 +52,7 @@ final readonly class CreateBookingHandler
 
         $this->policy->ensureCanCreate($room, $slot, $officeTimezone);
 
-        $booking = Booking::create(
+        $booking = Booking::reconstitute(
             id: Uuid::uuid4(),
             roomId: $room->id,
             userId: $command->userId,
@@ -66,13 +72,15 @@ final readonly class CreateBookingHandler
 
     private function parseIso8601(string $value): DateTimeImmutable
     {
-        try {
-            return new DateTimeImmutable($value);
-        } catch (Exception $exception) {
-            throw new InvalidBookingTimeException(
-                sprintf('Invalid ISO 8601 datetime: %s.', $value),
-                previous: $exception,
-            );
+        foreach (self::ISO_FORMATS as $format) {
+            $parsed = DateTimeImmutable::createFromFormat($format, $value);
+            if ($parsed !== false) {
+                return $parsed;
+            }
         }
+
+        throw new InvalidBookingTimeException(
+            sprintf('Invalid ISO 8601 datetime: %s.', $value),
+        );
     }
 }

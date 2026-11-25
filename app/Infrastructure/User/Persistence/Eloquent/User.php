@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\User\Persistence\Eloquent;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Infrastructure\Booking\Persistence\Eloquent\Booking;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;

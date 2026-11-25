@@ -10,7 +10,7 @@ $app->make(\Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 use App\Domain\Booking\Booking;
 use App\Domain\Booking\BookingSlot;
 use App\Domain\Booking\Exceptions\RoomAlreadyBookedException;
-use App\Infrastructure\Booking\Persistence\EloquentBookingRepository;
+use App\Infrastructure\Booking\Persistence\Eloquent\EloquentBookingRepository;
 use DateTimeImmutable;
 use DateTimeZone;
 use Illuminate\Support\Facades\DB;
@@ -18,9 +18,10 @@ use Ramsey\Uuid\Uuid;
 
 use function sprintf;
 
-$userId = $argv[1] ?? 'user-1';
-$startTime = $argv[2] ?? '10:00';
-$endTime = $argv[3] ?? '11:00';
+$userId = $argv[1] ?? Uuid::uuid4()->toString();
+$roomId = $argv[2] ?? Uuid::uuid4()->toString();
+$startTime = $argv[3] ?? '10:00';
+$endTime = $argv[4] ?? '11:00';
 
 try {
     $tz = new DateTimeZone('Europe/Moscow');
@@ -30,9 +31,9 @@ try {
         officeTimezone: $tz,
     );
 
-    $booking = Booking::create(
+    $booking = Booking::reconstitute(
         id: Uuid::uuid4(),
-        roomId: 'room-1',
+        roomId: $roomId,
         userId: $userId,
         title: 'test-1',
         slot: $slot,

@@ -34,15 +34,11 @@ final readonly class GetRoomBookingsForTodayHandler
         $room = $this->rooms->getById($roomId);
         $officeTz = new DateTimeZone($room->timezone);
 
-        // "Сегодня" определяется по локальному времени комнаты
-        $currentLocal = $now ?? new DateTimeImmutable();
-        $currentLocal = $currentLocal->setTimezone($officeTz);
-
+        $currentLocal = ($now ?? new DateTimeImmutable())->setTimezone($officeTz);
         $localDate = $currentLocal->format('Y-m-d');
 
-        // Начало и конец "сегодня" в локальном времени комнаты
         $localStart = new DateTimeImmutable("{$localDate} 00:00:00", $officeTz);
-        $localEnd = new DateTimeImmutable("{$localDate} 23:59:59", $officeTz);
+        $localEnd = $localStart->modify('+1 day');
 
         $bookings = $this->queryRepository->getByRoomAndLocalDate(
             roomId: $room->id,

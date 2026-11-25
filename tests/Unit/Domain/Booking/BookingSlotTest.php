@@ -187,9 +187,13 @@ final class BookingSlotTest extends TestCase
     #[DataProvider('validDurationsProvider')]
     public function acceptsAllValidDurations(int $minutes): void
     {
+        $start = new DateTimeImmutable('2026-11-09 10:00:00', new DateTimeZone(self::OFFICE_TZ));
+
+        $end = $start->modify("+{$minutes} minutes");
+
         $slot = BookingSlot::fromClientTimes(
-            start: new DateTimeImmutable('2026-11-09 10:00:00', new DateTimeZone(self::OFFICE_TZ)),
-            end: new DateTimeImmutable("2026-11-09 10:{$minutes}:00", new DateTimeZone(self::OFFICE_TZ)),
+            start: $start,
+            end: $end,
             officeTimezone: new DateTimeZone(self::OFFICE_TZ),
         );
 

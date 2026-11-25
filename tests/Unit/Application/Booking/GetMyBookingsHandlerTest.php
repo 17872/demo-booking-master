@@ -24,6 +24,7 @@ final class GetMyBookingsHandlerTest extends TestCase
         parent::setUp();
 
         $this->queryRepository = $this->createMock(BookingQueryRepository::class);
+
         $this->handler = new GetMyBookingsHandler(
             queryRepository: $this->queryRepository,
         );
@@ -32,10 +33,12 @@ final class GetMyBookingsHandlerTest extends TestCase
     #[Test]
     public function returnsBookingsWithPagination(): void
     {
+        $userId = Uuid::uuid4()->toString();
+
         $bookings = [
             new BookingReadModel(
                 id: Uuid::uuid4(),
-                roomId: 'room-1',
+                roomId: Uuid::uuid4()->toString(),
                 startsAtUtc: new DateTimeImmutable('2026-11-09 10:00:00', new DateTimeZone('UTC')),
                 endsAtUtc: new DateTimeImmutable('2026-11-09 11:00:00', new DateTimeZone('UTC')),
                 durationMinutes: 60,
@@ -45,16 +48,16 @@ final class GetMyBookingsHandlerTest extends TestCase
         $this->queryRepository
             ->expects($this->once())
             ->method('getByAuthor')
-            ->with('user-1', 20, 0)
+            ->with($userId, 20, 0)
             ->willReturn($bookings);
 
         $this->queryRepository
             ->expects($this->once())
             ->method('countByAuthor')
-            ->with('user-1')
+            ->with($userId)
             ->willReturn(1);
 
-        $result = $this->handler->handle(userId: 'user-1', page: 1, perPage: 20);
+        $result = $this->handler->handle(userId: $userId, page: 1, perPage: 20);
 
         self::assertSame($bookings, $result['data']);
         self::assertSame(1, $result['total']);
@@ -65,19 +68,21 @@ final class GetMyBookingsHandlerTest extends TestCase
     #[Test]
     public function limitsPerPageToMaximum(): void
     {
+        $userId = Uuid::uuid4()->toString();
+
         $this->queryRepository
             ->expects($this->once())
             ->method('getByAuthor')
-            ->with('user-1', 100, 0) // должно быть ограничено до 100
+            ->with($userId, 100, 0)
             ->willReturn([]);
 
         $this->queryRepository
             ->expects($this->once())
             ->method('countByAuthor')
-            ->with('user-1')
+            ->with($userId)
             ->willReturn(0);
 
-        $result = $this->handler->handle(userId: 'user-1', page: 1, perPage: 500);
+        $result = $this->handler->handle(userId: $userId, page: 1, perPage: 500);
 
         self::assertSame(100, $result['per_page']);
     }
@@ -85,19 +90,21 @@ final class GetMyBookingsHandlerTest extends TestCase
     #[Test]
     public function calculatesOffsetCorrectlyForPage2(): void
     {
+        $userId = Uuid::uuid4()->toString();
+
         $this->queryRepository
             ->expects($this->once())
             ->method('getByAuthor')
-            ->with('user-1', 20, 20) // page=2, perPage=20 → offset=20
+            ->with($userId, 20, 20)
             ->willReturn([]);
 
         $this->queryRepository
             ->expects($this->once())
             ->method('countByAuthor')
-            ->with('user-1')
+            ->with($userId)
             ->willReturn(25);
 
-        $result = $this->handler->handle(userId: 'user-1', page: 2, perPage: 20);
+        $result = $this->handler->handle(userId: $userId, page: 2, perPage: 20);
 
         self::assertSame(2, $result['page']);
         self::assertSame(25, $result['total']);
@@ -106,6 +113,8 @@ final class GetMyBookingsHandlerTest extends TestCase
     #[Test]
     public function returnsEmptyListWhenNoBookings(): void
     {
+        $userId = Uuid::uuid4()->toString();
+
         $this->queryRepository
             ->expects($this->once())
             ->method('getByAuthor')
@@ -116,7 +125,7 @@ final class GetMyBookingsHandlerTest extends TestCase
             ->method('countByAuthor')
             ->willReturn(0);
 
-        $result = $this->handler->handle(userId: 'user-1');
+        $result = $this->handler->handle(userId: $userId);
 
         self::assertSame([], $result['data']);
         self::assertSame(0, $result['total']);

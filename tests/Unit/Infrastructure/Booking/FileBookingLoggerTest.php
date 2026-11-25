@@ -24,15 +24,17 @@ final class FileBookingLoggerTest extends TestCase
     {
         $psrLogger = Mockery::mock(LoggerInterface::class);
         $bookingId = Uuid::uuid4();
+        $roomId = Uuid::uuid4()->toString();
+        $userId = Uuid::uuid4()->toString();
 
         $psrLogger
             ->shouldReceive('info')
             ->once()
-            ->withArgs(function (string $message, array $context) use ($bookingId): bool {
+            ->withArgs(function (string $message, array $context) use ($bookingId, $roomId, $userId): bool {
                 return $message === 'Booking created'
                     && $context['booking_id'] === $bookingId->toString()
-                    && $context['room_id'] === 'room-1'
-                    && $context['user_id'] === 'user-1'
+                    && $context['room_id'] === $roomId
+                    && $context['user_id'] === $userId
                     && $context['duration_minutes'] === 60
                     && isset($context['starts_at_utc'])
                     && isset($context['ends_at_utc']);
@@ -46,7 +48,7 @@ final class FileBookingLoggerTest extends TestCase
             officeTimezone: new DateTimeZone('Europe/Moscow'),
         );
 
-        $logger->logCreated($bookingId, 'room-1', 'user-1', $slot);
+        $logger->logCreated($bookingId, $roomId, $userId, $slot);
     }
 
     #[Test]
@@ -54,19 +56,20 @@ final class FileBookingLoggerTest extends TestCase
     {
         $psrLogger = Mockery::mock(LoggerInterface::class);
         $bookingId = Uuid::uuid4();
+        $roomId = Uuid::uuid4()->toString();
+        $userId = Uuid::uuid4()->toString();
 
         $psrLogger
             ->shouldReceive('info')
             ->once()
-            ->withArgs(function (string $message, array $context) use ($bookingId): bool {
+            ->withArgs(function (string $message, array $context) use ($bookingId, $roomId, $userId): bool {
                 return $message === 'Booking cancelled'
                     && $context['booking_id'] === $bookingId->toString()
-                    && $context['room_id'] === 'room-1'
-                    && $context['user_id'] === 'user-1';
+                    && $context['room_id'] === $roomId
+                    && $context['user_id'] === $userId;
             });
 
         $logger = new FileBookingLogger($psrLogger);
-
-        $logger->logCancelled($bookingId, 'room-1', 'user-1');
+        $logger->logCancelled($bookingId, $roomId, $userId);
     }
 }

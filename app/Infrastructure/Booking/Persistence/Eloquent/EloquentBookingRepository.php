@@ -47,7 +47,7 @@ final readonly class EloquentBookingRepository implements BookingRepository, Boo
                     'id' => $booking->getId()->toString(),
                     'room_id' => $booking->getRoomId(),
                     'user_id' => $booking->getUserId(),
-                    'title' =>  $booking->getTitle(),
+                    'title' => $booking->getTitle(),
                     'starts_at' => $booking->getSlot()->startUtc(),
                     'ends_at' => $booking->getSlot()->endUtc(),
                     'created_at' => $now,
@@ -83,7 +83,7 @@ final readonly class EloquentBookingRepository implements BookingRepository, Boo
             throw new BookingNotFoundException(sprintf('Booking %s not found.', $id->toString()));
         }
 
-        return Booking::restore(
+        return Booking::reconstitute(
             id: Uuid::fromString((string) $record->id),
             roomId: (string) $record->room_id,
             userId: (string) $record->user_id,
@@ -125,7 +125,6 @@ final readonly class EloquentBookingRepository implements BookingRepository, Boo
             ->get();
 
         $bookings = [];
-
         foreach ($records as $record) {
             $bookings[] = $this->toBookingReadModel($record);
         }
@@ -153,13 +152,12 @@ final readonly class EloquentBookingRepository implements BookingRepository, Boo
 
         $records = $this->db->table('bookings')
             ->where('room_id', $roomId)
-            ->where('starts_at', '<=', $utcEnd)
+            ->where('starts_at', '<', $utcEnd)
             ->where('ends_at', '>', $utcStart)
             ->orderBy('starts_at', 'asc')
             ->get();
 
         $bookings = [];
-
         foreach ($records as $record) {
             $slot = BookingSlot::fromUtc(
                 startUtc: new DateTimeImmutable($record->starts_at, new DateTimeZone('UTC')),

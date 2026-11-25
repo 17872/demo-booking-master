@@ -29,7 +29,6 @@ final readonly class BookingSlot
         $this->endUtc = $endUtc->setTimezone(new DateTimeZone('UTC'));
 
         $this->guardPositiveDuration();
-        $this->guardFullMinutes();
         $this->guardDurationRange();
         $this->guardDurationStep();
     }
@@ -39,21 +38,25 @@ final readonly class BookingSlot
         DateTimeImmutable $end,
         DateTimeZone $officeTimezone,
     ): self {
-        $slot = new self(
+        $startLocal = $start->setTimezone($officeTimezone);
+        $endLocal = $end->setTimezone($officeTimezone);
+
+        self::guardStartAlignment($startLocal);
+        self::guardNoSeconds($endLocal);
+
+        return new self(
             startUtc: $start->setTimezone(new DateTimeZone('UTC')),
             endUtc: $end->setTimezone(new DateTimeZone('UTC')),
         );
-
-        $slot->guardQuarterHour($start->setTimezone($officeTimezone));
-        $slot->guardQuarterHour($end->setTimezone($officeTimezone));
-
-        return $slot;
     }
 
     public static function fromUtc(
         DateTimeImmutable $startUtc,
         DateTimeImmutable $endUtc,
     ): self {
+        self::guardStartAlignment($startUtc);
+        self::guardNoSeconds($endUtc);
+
         return new self($startUtc, $endUtc);
     }
 
@@ -98,15 +101,6 @@ final readonly class BookingSlot
         }
     }
 
-    private function guardFullMinutes(): void
-    {
-        $seconds = $this->endUtc->getTimestamp() - $this->startUtc->getTimestamp();
-
-        if ($seconds % 60 !== 0) {
-            throw new InvalidBookingDurationException('Booking duration must contain full minutes only.');
-        }
-    }
-
     private function guardDurationRange(): void
     {
         $minutes = $this->durationInMinutes();
@@ -129,14 +123,28 @@ final readonly class BookingSlot
         }
     }
 
-    private function guardQuarterHour(DateTimeImmutable $time): void
+    private static function guardStartAlignment(DateTimeImmutable $time): void
     {
         $minutes = (int) $time->format('i');
         $seconds = (int) $time->format('s');
         $microseconds = (int) $time->format('u');
 
-        if ($minutes % self::STEP_MINUTES !== 0 || $seconds !== 0 || $microseconds !== 0) {
-            throw new InvalidBookingStepException('Booking time must be aligned to 15-minute boundaries.');
+        if ($seconds !== 0 || $microseconds !== 0) {
+            throw new InvalidBookingStepException('Booking time must not contain seconds or microseconds.');
+        }
+
+        if ($minutes % self::STEP_MINUTES !== 0) {
+            throw new InvalidBookingStepException('Booking start time must be aligned to 15-minute boundaries.');
+        }
+    }
+
+    private static function guardNoSeconds(DateTimeImmutable $time): void
+    {
+        $seconds = (int) $time->format('s');
+        $microseconds = (int) $time->format('u');
+
+        if ($seconds !== 0 || $microseconds !== 0) {
+            throw new InvalidBookingStepException('Booking time must not contain seconds or microseconds.');
         }
     }
 }

@@ -7,34 +7,18 @@ namespace App\Domain\Booking;
 use App\Domain\Booking\Exceptions\NotBookingAuthorException;
 use Ramsey\Uuid\UuidInterface;
 
-final class Booking
+final readonly class Booking
 {
     private function __construct(
-        private readonly UuidInterface $id,
-        private readonly string $roomId,
-        private readonly string $userId,
+        private UuidInterface $id,
+        private string $roomId,
+        private string $userId,
         private string $title,
         private BookingSlot $slot,
     ) {
     }
 
-    public static function create(
-        UuidInterface $id,
-        string $roomId,
-        string $userId,
-        string $title,
-        BookingSlot $slot,
-    ): self {
-        return new self(
-            id: $id,
-            roomId: $roomId,
-            userId: $userId,
-            title: $title,
-            slot: $slot,
-        );
-    }
-
-    public static function restore(
+    public static function reconstitute(
         UuidInterface $id,
         string $roomId,
         string $userId,

@@ -18,49 +18,50 @@ final class BookingTest extends TestCase
     #[Test]
     public function authorCanCancelOwnBooking(): void
     {
-        $booking = $this->createBooking(userId: 'user-1');
+        $userId = Uuid::uuid4()->toString();
+        $booking = $this->createBooking(userId: $userId);
 
-        $booking->ensureCanBeCancelledBy('user-1');
+        $booking->ensureCanBeCancelledBy($userId);
 
-        // Если исключение не брошено — тест пройден
-        self::assertTrue(true);
+        self::assertSame($userId, $booking->getUserId());
     }
 
     #[Test]
     public function nonAuthorCannotCancelBooking(): void
     {
-        $booking = $this->createBooking(userId: 'user-1');
+        $booking = $this->createBooking(userId: Uuid::uuid4()->toString());
 
         $this->expectException(NotBookingAuthorException::class);
-
-        $booking->ensureCanBeCancelledBy('user-2');
+        $booking->ensureCanBeCancelledBy(Uuid::uuid4()->toString());
     }
 
     #[Test]
     public function createsBookingWithAllFields(): void
     {
         $id = Uuid::uuid4();
+        $roomId = Uuid::uuid4()->toString();
+        $userId = Uuid::uuid4()->toString();
         $slot = $this->createSlot();
 
-        $booking = Booking::create(
+        $booking = Booking::reconstitute(
             id: $id,
-            roomId: 'room-1',
-            userId: 'user-1',
+            roomId: $roomId,
+            userId: $userId,
             title: 'test-1',
             slot: $slot,
         );
 
         self::assertSame($id->toString(), $booking->getId()->toString());
-        self::assertSame('room-1', $booking->getRoomId());
-        self::assertSame('user-1', $booking->getUserId());
+        self::assertSame($roomId, $booking->getRoomId());
+        self::assertSame($userId, $booking->getUserId());
         self::assertSame($slot, $booking->getSlot());
     }
 
     private function createBooking(string $userId): Booking
     {
-        return Booking::create(
+        return Booking::reconstitute(
             id: Uuid::uuid4(),
-            roomId: 'room-1',
+            roomId: Uuid::uuid4()->toString(),
             userId: $userId,
             title: 'test-1',
             slot: $this->createSlot(),

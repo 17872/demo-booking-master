@@ -43,15 +43,18 @@ final class CancelBookingHandlerTest extends TestCase
     public function cancelsBookingSuccessfully(): void
     {
         $bookingId = Uuid::uuid4();
+        $userId = Uuid::uuid4()->toString();
+        $roomId = Uuid::uuid4()->toString();
+
         $command = new CancelBookingCommand(
             bookingId: $bookingId->toString(),
-            userId: 'user-1',
+            userId: $userId,
         );
 
-        $booking = Booking::create(
+        $booking = Booking::reconstitute(
             id: $bookingId,
-            roomId: 'room-1',
-            userId: 'user-1',
+            roomId: $roomId,
+            userId: $userId,
             title: 'test-1',
             slot: $this->createSlot(),
         );
@@ -65,17 +68,13 @@ final class CancelBookingHandlerTest extends TestCase
         $this->bookings
             ->expects($this->once())
             ->method('deleteExclusively')
-            ->with($booking)
-            ->willReturn(null);
+            ->with($booking);
 
         $this->logger
             ->expects($this->once())
-            ->method('logCancelled')
-            ->willReturn(null);
+            ->method('logCancelled');
 
         $this->handler->handle($command);
-
-        self::assertTrue(true);
     }
 
     #[Test]
@@ -83,7 +82,7 @@ final class CancelBookingHandlerTest extends TestCase
     {
         $command = new CancelBookingCommand(
             bookingId: Uuid::uuid4()->toString(),
-            userId: 'user-1',
+            userId: Uuid::uuid4()->toString(),
         );
 
         $this->bookings
@@ -95,7 +94,6 @@ final class CancelBookingHandlerTest extends TestCase
         $this->logger->expects($this->never())->method('logCancelled');
 
         $this->expectException(BookingNotFoundException::class);
-
         $this->handler->handle($command);
     }
 
@@ -103,15 +101,18 @@ final class CancelBookingHandlerTest extends TestCase
     public function throwsNotBookingAuthorExceptionWhenNonAuthorTriesToCancel(): void
     {
         $bookingId = Uuid::uuid4();
+        $authorId = Uuid::uuid4()->toString();
+        $imposterId = Uuid::uuid4()->toString();
+
         $command = new CancelBookingCommand(
             bookingId: $bookingId->toString(),
-            userId: 'user-2', // не автор
+            userId: $imposterId,
         );
 
-        $booking = Booking::create(
+        $booking = Booking::reconstitute(
             id: $bookingId,
-            roomId: 'room-1',
-            userId: 'user-1', // автор
+            roomId: Uuid::uuid4()->toString(),
+            userId: $authorId,
             title: 'test-1',
             slot: $this->createSlot(),
         );
@@ -125,7 +126,6 @@ final class CancelBookingHandlerTest extends TestCase
         $this->logger->expects($this->never())->method('logCancelled');
 
         $this->expectException(NotBookingAuthorException::class);
-
         $this->handler->handle($command);
     }
 
@@ -133,15 +133,17 @@ final class CancelBookingHandlerTest extends TestCase
     public function logsOnlyAfterSuccessfulDelete(): void
     {
         $bookingId = Uuid::uuid4();
+        $userId = Uuid::uuid4()->toString();
+
         $command = new CancelBookingCommand(
             bookingId: $bookingId->toString(),
-            userId: 'user-1',
+            userId: $userId,
         );
 
-        $booking = Booking::create(
+        $booking = Booking::reconstitute(
             id: $bookingId,
-            roomId: 'room-1',
-            userId: 'user-1',
+            roomId: Uuid::uuid4()->toString(),
+            userId: $userId,
             title: 'test-1',
             slot: $this->createSlot(),
         );
@@ -159,7 +161,6 @@ final class CancelBookingHandlerTest extends TestCase
         $this->logger->expects($this->never())->method('logCancelled');
 
         $this->expectException(RuntimeException::class);
-
         $this->handler->handle($command);
     }
 

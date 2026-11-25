@@ -14,7 +14,6 @@ use App\Infrastructure\Booking\Adapters\DatabaseOfficeSchedule;
 use App\Infrastructure\Booking\Adapters\DatabaseRoomProvider;
 use App\Infrastructure\Booking\Adapters\DatabaseUserProvider;
 use App\Infrastructure\Booking\Logging\FileBookingLogger;
-use App\Infrastructure\Booking\Persistence\Eloquent\EloquentBookingQueryRepository;
 use App\Infrastructure\Booking\Persistence\Eloquent\EloquentBookingRepository;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
@@ -24,11 +23,10 @@ final class BookingServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(BookingRepository::class, EloquentBookingRepository::class);
-        $this->app->bind(BookingQueryRepository::class, EloquentBookingQueryRepository::class);
+        $this->app->bind(BookingQueryRepository::class, EloquentBookingRepository::class);
         $this->app->bind(RoomProvider::class, DatabaseRoomProvider::class);
         $this->app->bind(UserProvider::class, DatabaseUserProvider::class);
         $this->app->bind(OfficeSchedule::class, DatabaseOfficeSchedule::class);
-
         $this->app->bind(
             BookingLogger::class,
             static fn (): BookingLogger => new FileBookingLogger(
