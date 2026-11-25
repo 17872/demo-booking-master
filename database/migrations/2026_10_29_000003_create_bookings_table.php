@@ -13,10 +13,12 @@ return new class () extends Migration {
             $table->uuid('id')->primary();
             $table->foreignUuid('room_id')->constrained();
             $table->foreignUuid('user_id')->constrained();
-            $table->timestamp('starts_at');
-            $table->timestamp('ends_at');
+            $table->timestampTz('starts_at');
+            $table->timestampTz('ends_at');
             $table->string('title');
             $table->timestamps();
+
+            $table->index(['room_id', 'starts_at']);
         });
     }
 

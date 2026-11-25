@@ -54,9 +54,6 @@ final readonly class BookingSlot
         DateTimeImmutable $startUtc,
         DateTimeImmutable $endUtc,
     ): self {
-        self::guardStartAlignment($startUtc);
-        self::guardNoSeconds($endUtc);
-
         return new self($startUtc, $endUtc);
     }
 
