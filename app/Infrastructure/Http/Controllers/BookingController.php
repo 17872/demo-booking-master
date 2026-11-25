@@ -15,7 +15,6 @@ use App\Domain\Booking\Exceptions\InvalidBookingDurationException;
 use App\Domain\Booking\Exceptions\InvalidBookingStepException;
 use App\Domain\Booking\Exceptions\InvalidBookingTimeException;
 use App\Domain\Booking\Exceptions\NotBookingAuthorException;
-use App\Domain\Booking\Exceptions\OfficeIsClosedException;
 use App\Domain\Booking\Exceptions\OutsideWorkingHoursException;
 use App\Domain\Booking\Exceptions\RoomAlreadyBookedException;
 use App\Domain\Booking\Exceptions\RoomNotFoundException;
@@ -92,8 +91,7 @@ final readonly class BookingController
             InvalidBookingTimeException
             | InvalidBookingStepException
             | InvalidBookingDurationException
-            | OutsideWorkingHoursException
-            | OfficeIsClosedException $exception
+            | OutsideWorkingHoursException $exception
         ) {
             throw new UnprocessableEntityHttpException($exception->getMessage(), $exception);
         } catch (RoomAlreadyBookedException $exception) {

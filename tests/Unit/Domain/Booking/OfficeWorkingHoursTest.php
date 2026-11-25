@@ -28,16 +28,16 @@ final class OfficeWorkingHoursTest extends TestCase
     public function acceptsSlotWithinWorkingHours(): void
     {
         $slot = $this->createSlot('09:00', '10:00');
-
         $this->policy->ensureSlotFits($slot, $this->officeTz);
+        self::assertSame(60, $slot->durationInMinutes());
     }
 
     #[Test]
     public function acceptsSlotEndingExactlyAt20(): void
     {
         $slot = $this->createSlot('19:00', '20:00');
-
         $this->policy->ensureSlotFits($slot, $this->officeTz);
+        self::assertSame(60, $slot->durationInMinutes());
     }
 
     #[Test]

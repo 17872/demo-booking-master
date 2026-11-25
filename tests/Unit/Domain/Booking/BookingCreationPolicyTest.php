@@ -6,14 +6,11 @@ namespace Tests\Unit\Domain\Booking;
 
 use App\Domain\Booking\BookingCreationPolicy;
 use App\Domain\Booking\BookingSlot;
-use App\Domain\Booking\Exceptions\OfficeIsClosedException;
 use App\Domain\Booking\Exceptions\OutsideWorkingHoursException;
-use App\Domain\Booking\OfficeSchedule;
 use App\Domain\Booking\OfficeWorkingHours;
 use App\Domain\Booking\RoomReadModel;
 use DateTimeImmutable;
 use DateTimeZone;
-use Mockery;
 use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -28,55 +25,26 @@ final class BookingCreationPolicyTest extends TestCase
     #[Test]
     public function allowsCreationOnWorkingDayWithinHours(): void
     {
-        $schedule = Mockery::mock(OfficeSchedule::class);
-        $schedule->shouldReceive('isWorkingDay')->once()->andReturn(true);
-
         $policy = new BookingCreationPolicy(
             workingHours: new OfficeWorkingHours(),
-            officeSchedule: $schedule,
         );
-
         $room = new RoomReadModel(
             id: Uuid::uuid4()->toString(),
             officeId: Uuid::uuid4()->toString(),
             timezone: self::OFFICE_TZ,
         );
         $slot = $this->createSlot('10:00', '11:00');
-
         $policy->ensureCanCreate($room, $slot, new DateTimeZone(self::OFFICE_TZ));
-    }
 
-    #[Test]
-    public function rejectsCreationOnWeekend(): void
-    {
-        $schedule = Mockery::mock(OfficeSchedule::class);
-        $schedule->shouldReceive('isWorkingDay')->once()->andReturn(false);
-
-        $policy = new BookingCreationPolicy(
-            workingHours: new OfficeWorkingHours(),
-            officeSchedule: $schedule,
-        );
-
-        $room = new RoomReadModel(
-            id: Uuid::uuid4()->toString(),
-            officeId: Uuid::uuid4()->toString(),
-            timezone: self::OFFICE_TZ,
-        );
-        $slot = $this->createSlot('10:00', '11:00');
-
-        $this->expectException(OfficeIsClosedException::class);
-        $policy->ensureCanCreate($room, $slot, new DateTimeZone(self::OFFICE_TZ));
+        // Если выполнение дошло до этой строки — исключение не было выброшено
+        self::assertSame(60, $slot->durationInMinutes());
     }
 
     #[Test]
     public function rejectsCreationOutsideWorkingHours(): void
     {
-        $schedule = Mockery::mock(OfficeSchedule::class);
-        $schedule->shouldNotReceive('isWorkingDay');
-
         $policy = new BookingCreationPolicy(
             workingHours: new OfficeWorkingHours(),
-            officeSchedule: $schedule,
         );
 
         $room = new RoomReadModel(

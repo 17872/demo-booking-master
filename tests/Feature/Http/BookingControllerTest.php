@@ -15,7 +15,6 @@ use App\Domain\Booking\Exceptions\NotBookingAuthorException;
 use App\Domain\Booking\Exceptions\RoomAlreadyBookedException;
 use App\Domain\Booking\Exceptions\RoomNotFoundException;
 use App\Domain\Booking\Exceptions\UserNotFoundException;
-use App\Domain\Booking\OfficeSchedule;
 use App\Domain\Booking\RoomBookingsForTodayReadModel;
 use App\Domain\Booking\RoomProvider;
 use App\Domain\Booking\RoomReadModel;
@@ -43,7 +42,6 @@ final class BookingControllerTest extends TestCase
         $this->mockUserProvider();
         $this->mockBookingRepository();
         $this->mockBookingQueryRepository();
-        $this->mockOfficeSchedule();
         $this->mockBookingLogger();
     }
 
@@ -362,13 +360,6 @@ final class BookingControllerTest extends TestCase
         $queryRepo->shouldReceive('getByAuthor')->andReturn([]);
         $queryRepo->shouldReceive('countByAuthor')->andReturn(0);
         $this->app->instance(BookingQueryRepository::class, $queryRepo);
-    }
-
-    private function mockOfficeSchedule(): void
-    {
-        $schedule = Mockery::mock(OfficeSchedule::class);
-        $schedule->shouldReceive('isWorkingDay')->andReturn(true);
-        $this->app->instance(OfficeSchedule::class, $schedule);
     }
 
     private function mockBookingLogger(): void
