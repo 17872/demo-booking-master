@@ -50,7 +50,7 @@ final readonly class CreateBookingHandler
             officeTimezone: $officeTimezone,
         );
 
-        $this->policy->ensureCanCreate($room, $slot, $officeTimezone);
+        $this->policy->ensureCanCreate($slot, $officeTimezone);
 
         $booking = Booking::reconstitute(
             id: Uuid::uuid4(),

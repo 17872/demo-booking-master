@@ -28,16 +28,25 @@ class Booking extends Model
         ];
     }
 
+    /**
+     * @return BelongsTo<Room, $this>
+     */
     public function room(): BelongsTo
     {
         return $this->belongsTo(Room::class);
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * @return BookingFactory
+     */
     protected static function newFactory()
     {
         return BookingFactory::new();

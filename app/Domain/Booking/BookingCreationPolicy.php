@@ -14,7 +14,6 @@ final readonly class BookingCreationPolicy
     }
 
     public function ensureCanCreate(
-        RoomReadModel $room,
         BookingSlot $slot,
         DateTimeZone $officeTimezone,
     ): void {

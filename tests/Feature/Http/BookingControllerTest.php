@@ -287,6 +287,9 @@ final class BookingControllerTest extends TestCase
     /**
      * Формирует валидный HTTP-payload для создания бронирования.
      * Поддерживает переопределение отдельных полей через $overrides.
+     *
+     * @param array<string, mixed> $overrides
+     * @return array<string, mixed>
      */
     private function validBookingPayload(array $overrides = []): array
     {

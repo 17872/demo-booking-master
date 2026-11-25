@@ -21,16 +21,25 @@ class Room extends Model
     use HasFactory;
     use HasUuids;
 
+    /**
+     * @return BelongsTo<Office, $this>
+     */
     public function office(): BelongsTo
     {
         return $this->belongsTo(Office::class);
     }
 
+    /**
+     * @return HasMany<Booking, $this>
+     */
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);
     }
 
+    /**
+     * @return RoomFactory
+     */
     protected static function newFactory()
     {
         return RoomFactory::new();

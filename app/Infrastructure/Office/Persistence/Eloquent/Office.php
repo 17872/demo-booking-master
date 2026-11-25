@@ -19,11 +19,17 @@ class Office extends Model
     use HasFactory;
     use HasUuids;
 
+    /**
+     * @return HasMany<Room, $this>
+     */
     public function rooms(): HasMany
     {
         return $this->hasMany(Room::class);
     }
 
+    /**
+     * @return OfficeFactory
+     */
     protected static function newFactory()
     {
         return OfficeFactory::new();

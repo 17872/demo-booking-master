@@ -19,11 +19,12 @@ use Laravel\Sanctum\HasApiTokens;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasApiTokens;
-    use HasFactory;
     use Notifiable;
     use HasUuids;
+
+    /** @use HasFactory<UserFactory> */
+    use HasFactory;
 
     /**
      * Get the attributes that should be cast.
@@ -38,11 +39,17 @@ class User extends Authenticatable
         ];
     }
 
+    /**
+     * @return HasMany<Booking, $this>
+     */
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);
     }
 
+    /**
+     * @return UserFactory
+     */
     protected static function newFactory()
     {
         return UserFactory::new();
